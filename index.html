@@ -923,7 +923,7 @@ function netLeave(){ if(!net) return; const n=net; net=null; clearTimeout(n.t); 
 function seen(on){ if(on){ clearTimeout(net.t);net.t=0; if(!net.on){net.on=true;netTip();} } else if(net.on&&!net.t){ const my=net; my.t=setTimeout(()=>{ if(net===my){my.on=false;my.t=0;netTip();} },2500); } }
 function netTip(){ if(cfg.mode!=='net'||!S) return; $('p'+(1-cfg.me)).classList.toggle('off',!net?.on); if(!note) tip(); }
 function netHear(peers){ const L=peers.filter(p=>!p.sameTab).map(p=>p.presence?.jogo).filter(j=>j&&typeof j==='object'&&j.r===net.code);
-  if(net.host){ if(!net.foe){ const g=L.find(j=>!j.host&&typeof j.cid==='string'&&/^[a-z0-9]{12}$/.test(j.cid)); if(!g) return; net.foe=g.cid; started=true; net.on=true; go(newGame(net.map,Math.random()<.5?0:1),{map:net.map,mode:'net',me:0,code:net.code,cid:net.cid,foe:g.cid,m:1,seq:1}); publish(); }
+  if(net.host){ if(!net.foe){ const g=L.find(j=>!j.host&&typeof j.cid==='string'&&/^[a-z0-9]{12}$/.test(j.cid)); if(!g) return; net.foe=g.cid; keep(SS,'sofa-espera',null); started=true; net.on=true; go(newGame(net.map,Math.random()<.5?0:1),{map:net.map,mode:'net',me:0,code:net.code,cid:net.cid,foe:g.cid,m:1,seq:1}); publish(); }
     const g=L.find(j=>!j.host&&j.cid===net.foe); seen(!!g); if(g){ net.last=g; tryGuest(); if(S.win!==null&&g.again===cfg.m&&net.asked!==cfg.m){net.asked=cfg.m;$('overP').textContent+=' A outra pessoa quer a desforra.';} } }
   else { const h=L.filter(j=>j.host).sort((a,b)=>(b.m-a.m)||(b.seq-a.seq))[0]; seen(!!h); if(!h) return;
     if(h.foe&&h.foe!==net.cid){ if(!net.quiet){netLeave();waitBox('Sala cheia','Já estão duas pessoas nesta sala. Cria outra.');} return; }
@@ -941,9 +941,13 @@ function tryGuest(){ const g=net?.last?.act; if(!g||busy||cfg.mode!=='net'||S.tu
 function rematch(){ if(!net||net.fail) return void($('overP').textContent='A ligação caiu. Volta ao menu para criar outra sala.');
   if(cfg.me){ guestSend({again:cfg.m}); $('overP').textContent='Pedido de desforra enviado. Quem criou a sala é que a começa.'; } else { net.ev=null; go(newGame(cfg.map,1-S.first),{...cfg,m:cfg.m+1,seq:1}); publish(); } }
 function netResume(d){ const c=d.cfg; started=true; netLeave(); go(d.S,c); netOpen({host:c.me===0,code:c.code,cid:c.cid,foe:c.foe||'',quiet:true}); }
-const netCreate=map=>netOpen({host:true,code:rid(5),map});
-function netJoin(t){ const code=(String(t).toLowerCase().match(/sala-([a-z0-9]{5})/)?.[1]||String(t).toLowerCase().replace(/[^a-z0-9]/g,'')); if(code.length!==5){$('code').focus();$('codeE').textContent='O código tem 5 letras ou números.';return;} $('codeE').textContent=''; netOpen({host:false,code}); }
-$('waitX').onclick=()=>{ if(!(cfg.mode==='net'&&started))netLeave(); $('wait').close(); if(!$('menu').open&&!started)menu(); }; $('wait').oncancel=e=>{e.preventDefault();$('waitX').click();};
+/* quem recarrega ou volta a tocar no link continua a ser a mesma pessoa na mesma sala */
+const keep=(s,k,v)=>{ try{ if(v===undefined) return JSON.parse(s().getItem(k)); v===null?s().removeItem(k):s().setItem(k,JSON.stringify(v)); }catch{} return null; }, LS=()=>localStorage, SS=()=>sessionStorage;
+const netCreate=(map,code=rid(5))=>{ keep(SS,'sofa-espera',{code,map}); return netOpen({host:true,code,map}); };
+function netBoot(code){ const w=keep(SS,'sofa-espera'); if(w&&/^[a-z0-9]{5}$/.test(w.code)&&int(w.map,0,MAPS.length-1)&&(!code||code===w.code)){ $('o2').checked=true;syncLvl();netCreate(w.map,w.code);return; }
+  if(!code) return; const d=keep(LS,'reino-sofa-2'); if(d?.S?.v===2&&d.cfg?.mode==='net'&&d.cfg.code===code) return netResume(d); $('o2').checked=true;syncLvl();$('code').value=code.toUpperCase();netJoin(code); }
+function netJoin(t){ const code=(String(t).toLowerCase().match(/sala-([a-z0-9]{5})/)?.[1]||String(t).toLowerCase().replace(/[^a-z0-9]/g,'')); if(code.length!==5){$('code').focus();$('codeE').textContent='O código tem 5 letras ou números.';return;} $('codeE').textContent=''; let g=keep(LS,'sofa-lugar'); if(g?.code!==code||!/^[a-z0-9]{12}$/.test(g.cid)){g={code,cid:rid(12)};keep(LS,'sofa-lugar',g);} netOpen({host:false,code,cid:g.cid}); }
+$('waitX').onclick=()=>{ if(!(cfg.mode==='net'&&started)){keep(SS,'sofa-espera',null);netLeave();} $('wait').close(); if(!$('menu').open&&!started)menu(); }; $('wait').oncancel=e=>{e.preventDefault();$('waitX').click();};
 $('waitL').onclick=async()=>{ const u=`${PAGE}#sala-${net?.code}`; if(canShare){try{await navigator.share({title:'Reino do Sofá',text:'Anda jogar comigo ao Reino do Sofá!',url:u});return;}catch(e){if(e?.name==='AbortError')return;}} try{await navigator.clipboard.writeText(u);$('waitL').textContent='Link copiado';}catch{$('waitP').textContent=u;} };
 $('join').onclick=()=>netJoin($('code').value); $('code').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();netJoin(e.target.value);} };
 
@@ -952,7 +956,7 @@ function demo(){ const m=S.map; S=newGame(m); const L=[['a','barao',0],['b','nov
 dpr=Math.min(devicePixelRatio||1,2); portraits(); S=newGame(0); syncLvl();
 new ResizeObserver(()=>S&&layout()).observe($('stage')); addEventListener('resize',()=>S&&layout());
 const hot=window.claude?.hot; hot?.snapshot?.(()=>started&&S&&S.win===null?{S,cfg}:{});
-const boot=d=>{ if(d&&d.S&&d.S.v===2){if(d.cfg.mode==='net')netResume(d);else{started=true;go(d.S,d.cfg);}} else {demo();const h=location.hash.match(/^#sala-([a-z0-9]{5})$/i);if(h){$('o2').checked=true;syncLvl();$('code').value=h[1].toUpperCase();netJoin(h[1]);}} requestAnimationFrame(frame); };
+const boot=d=>{ if(d&&d.S&&d.S.v===2){if(d.cfg.mode==='net')netResume(d);else{started=true;go(d.S,d.cfg);}} else {demo();const h=location.hash.match(/^#sala-([a-z0-9]{5})$/i);netBoot(h?.[1].toLowerCase());} requestAnimationFrame(frame); };
 hot?.ready?hot.ready(boot):boot(hot?.data);
 if(location.hash==='#debug') window.__g={get S(){return S;},get cfg(){return cfg;},get net(){return net;},renderer,hdr,think,get dpr(){return dpr;},shells,setShells,cam,camTo,refOn,refl,draw:()=>renderHDR(scene,camera),act:doAct,set busy(v){busy=v;},get busy(){return busy;}};
 
