@@ -937,6 +937,7 @@ function handOver(){ resetCam(); view=S.turn; yawTo=goalYaw(); $('passT').textCo
 function tapNode(n){ if(!legal().includes(n)){ if(tut) return; const c=S.cells[n],es=espDe(n); if(!c&&es){note=`${es.nome}. ${es.txt}`;tip();note='';return;} if(c){note=sel>=0&&c.o!==S.turn?(alcance(S,S.p[S.turn].hand[sel]).has(n)?`${CATS[c.k].nome} tem força ${defence(S,n)}. ${defence(S,n)<7?`Precisas de um gato com ${defence(S,n)+1} ou mais, ou da Sombra.`:'Só a Sombra a cobre.'}`:`${CATS[c.k].nome} está fora do teu alcance. Faz um caminho de gatos até lá.`):`${CATS[c.k].nome}, ${forca(c.k)}. ${CATS[c.k].txt}`+(c.b?` Por baixo: ${[...c.b].reverse().map(x=>`${CATS[x.k].nome} (${TEAM[x.o].nome})`).join(', ')}.`:'')+(es?` Está no lugar especial ${es.nome}.`:'');tip();note='';} return; }
   if(S.fase){ if(MAPS[S.map].esp==='vento'){ if(!pend){pend=n;return draw2D();} return doAct({t:'esp',n:pend,to:n}); } return doAct({t:'esp',n}); }
   if(pend) return doAct({t:'play',i:sel,to:pend,target:n});
+  if(tut&&sel<0) sel=S.p[S.turn].hand.indexOf(passo().k);
   const k=S.p[S.turn].hand[sel]; if(bufa(S,k,n)&&hissTargets(S,n).length){pend=n;return draw2D();}
   doAct({t:'play',i:sel,to:n}); }
 $('hand').onclick=e=>{const b=e.target.closest('.card');if(!b||busy||!human())return;const i=+b.dataset.i;if(tut&&!tutCarta(S.p[S.turn].hand[i]))return;if(S.fase){const a=espActions(S)[i];return a?.k?doAct({t:'esp',k:a.k}):undefined;}sel=sel===i?-1:i;pend=null;const x=$('hand').scrollLeft;draw2D();$('hand').scrollLeft=x;$('hand').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});};
@@ -1174,8 +1175,8 @@ function tutComeca(){ netLeave(); started=false; try{localStorage.setItem('reino
 function tutFim(){ if(!tut) return; tut=null; document.body.classList.remove('tut'); $('tut').hidden=true; document.querySelectorAll('.tut-luz').forEach(e=>e.classList.remove('tut-luz')); }
 /* volta ao menu, com a mesa posta atrás */
 function tutSai(){ tutFim(); started=false; S=newGame(read().map); demo(); }
-/* só se pode tocar no que o passo pede */
-function tutLugares(l){ const p=passo(); if(!p||!p.k) return []; const n=pend?p.x:sel>=0&&S.p[0].hand[sel]===p.k?p.n:null; return l.filter(x=>x===n); }
+/* só se pode tocar no que o passo pede; o lugar aceso responde mesmo sem a carta escolhida */
+function tutLugares(l){ const p=passo(); if(!p||!p.k||busy||!human()) return []; if(pend) return l.filter(x=>x===p.x); return sel<0?[p.n]:l.filter(x=>x===p.n); }
 const tutCarta=k=>passo()?.k===k;
 async function tutDepois(){ const g=gid;
   if(tut.i<PASSOS.length&&!human()){ busy=true; draw2D(); await wait(700); if(g!==gid) return; const r=RIVAL[tut.i]; return doAct(r.t?r:{t:'play',i:S.p[1].hand.indexOf(r.k),to:r.to}); }
@@ -1208,4 +1209,4 @@ const boot=d=>{ if(d&&d.S&&d.S.v===4){if(d.cfg.mode==='net')netResume(d);else{st
 hot?.ready?hot.ready(boot):boot(hot?.data);
 if(location.hash==='#debug') window.__g={get S(){return S;},get cfg(){return cfg;},get net(){return net;},renderer,hdr,think,get dpr(){return dpr;},shells,setShells,cam,camTo,refOn,refl,scene,PECA,ESCALA,tinta,sombra,contra,outM,sides,get house(){return house;},aim,draw:()=>renderHDR(scene,camera),act:doAct,set busy(v){busy=v;},get busy(){return busy;}};
 
-</script><script>addEventListener('load',()=>fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='e83d3c3c2d'&&sessionStorage.getItem('sofa-v')!==v){sessionStorage.setItem('sofa-v',v);location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{}))</script></body></html>
+</script><script>addEventListener('load',()=>fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='96875685c7'&&sessionStorage.getItem('sofa-v')!==v){sessionStorage.setItem('sofa-v',v);location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{}))</script></body></html>
