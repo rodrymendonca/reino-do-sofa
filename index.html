@@ -45,7 +45,7 @@ footer{padding:0 0 max(10px,env(safe-area-inset-bottom,0px))}
 #tip{flex:1;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:15px;line-height:1.25;min-height:48px;display:flex;align-items:center}
 #paws{display:flex;gap:3px;background:var(--paper);border-radius:14px;padding:0 8px;height:48px;align-items:center}
 #paws svg{width:24px;height:24px;fill:#dcd2e0}#paws svg.got{fill:var(--c)}
-#hand{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 4px;scrollbar-width:none;min-height:150px}
+#hand.volta{background:linear-gradient(#ffd23d33,#ffd23d00);border-radius:14px}#esps{padding-left:20px;margin:0}#esps li{margin:4px 0}#hand{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 4px;scrollbar-width:none;min-height:150px}
 #hand::before,#hand::after{content:"";margin:auto}
 /* carta 3D: a .card dá a perspetiva, a .in inclina-se e cada camada tem a sua altura (z) */
 .card{--mx:0;--my:0;flex:0 0 122px;height:178px;padding:0;position:relative;background:none;border-radius:16px;text-align:center;line-height:1.05;container-type:size;perspective:640px;transition:transform .2s}
@@ -105,7 +105,7 @@ dialog h1{font-size:clamp(36px,9vw,50px);font-weight:800}dialog h2{font-size:32p
 dialog p{margin:8px 0 14px}
 fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 legend{font:700 16px "Baloo 2",sans-serif;padding:0 0 4px}
-fieldset label{display:grid;place-items:center;text-align:center;min-height:48px;border-radius:14px;background:var(--soft);font-weight:700;font-size:15px;line-height:1.15;padding:6px;cursor:pointer}
+fieldset label{display:grid;place-items:center;text-align:center;min-height:48px;border-radius:14px;background:var(--soft);font-weight:700;font-size:clamp(13px,3.7vw,15px);line-height:1.15;padding:6px 4px;cursor:pointer}
 fieldset input{position:absolute;opacity:0}
 fieldset label:has(:checked){background:var(--ink);color:#fff}
 fieldset label:has(:focus-visible){outline:3px solid var(--t1);outline-offset:2px}
@@ -169,24 +169,25 @@ footer{display:grid;grid-template:auto minmax(0,1fr) 48px/auto 1fr auto;gap:0 6p
 <dialog id="menu"><h1>Reino do Sofá</h1>
   <p>Dois bandos de gatos, uma casa. Conquista divisões até teres 7 peixes, ou põe um gato no cesto rival.</p>
   <form id="setup">
-    <fieldset><legend>Onde</legend><label><input type="radio" name="map" value="0" id="m0" checked>Sala de estar</label><label><input type="radio" name="map" value="1" id="m1">Cozinha à noite</label><label><input type="radio" name="map" value="2" id="m2">Varanda ao sol</label></fieldset>
+    <fieldset><legend>Onde</legend><label><input type="radio" name="map" value="0" id="m0" checked>Sala de estar</label><label><input type="radio" name="map" value="1" id="m1">Cozinha à noite</label><label><input type="radio" name="map" value="2" id="m2">Varanda ao sol</label><label><input type="radio" name="map" value="3" id="m3">Telhado ao luar</label><label><input type="radio" name="map" value="4" id="m4">Quarto dos miúdos</label></fieldset>
     <fieldset><legend>Contra quem</legend><label><input type="radio" name="mode" value="ai" id="o0" checked>Computador</label><label><input type="radio" name="mode" value="two" id="o1">Dois neste ecrã</label><label><input type="radio" name="mode" value="net" id="o2">Online</label></fieldset>
     <div id="online" hidden><p>Cria uma sala nesta casa, ou entra com o código que te deram.</p><div class="row"><input id="code" aria-label="Código da sala" placeholder="Código da sala" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="90"><button type="button" id="join">Entrar</button></div><p id="codeE" role="alert"></p></div>
     <fieldset id="lvl"><legend>Dificuldade</legend><label><input type="radio" name="level" value="0" id="l0" checked>Fácil</label><label><input type="radio" name="level" value="1" id="l1">Médio</label><label><input type="radio" name="level" value="2" id="l2">Difícil</label></fieldset>
     <div class="row"><button class="main" id="start">Começar</button><button type="button" id="resume">Continuar partida</button><button type="button" id="help">Como se joga</button><button type="button" id="snd" aria-pressed="true">Som ligado</button></div>
   </form></dialog>
 <dialog id="rules"><h2>Como se joga</h2>
-  <ul><li>Cada bando tem 24 gatos: 8 diferentes, 3 de cada. No início saem 4 do monte sem ninguém os ver. Quem começa tem 3 gatos na mão; o outro, 4.</li>
-  <li>Na tua vez fazes <b>uma</b> coisa: tirar 2 gatos do monte <b>ou</b> colocar 1 gato e usar o poder dele. Na mão cabem 8 gatos.</li>
+  <ul><li>Cada bando tem um monte de 24 cartas: 8 gatos diferentes, 3 de cada. No início saem 4 cartas do monte sem ninguém as ver. Quem começa tem 3 cartas na mão; o outro, 4.</li>
+  <li>Na tua vez fazes <b>uma</b> coisa: <b>tirar 2 cartas</b> do monte ou <b>colocar 1 gato</b> da tua mão e usar o poder dele. Na mão cabem 8 cartas: com 8, já não tiras mais.</li>
   <li>Só podes colocar em lugares ligados ao teu cesto por gatos teus. Se o rival cortar o caminho, perdes o alcance.</li>
   <li><b>Cobrir:</b> podes colocar em cima de qualquer gato teu, ou de um rival com força menor. O empate não chega.</li>
-  <li><b>Pilhas:</b> só conta o gato de cima. Os de baixo ficam lá, e voltam a contar se o de cima for embora. Toca num gato para ver o que tem por baixo.</li>
+  <li><b>Pilhas:</b> só conta o gato de cima. Os de baixo ficam lá, e voltam a contar se o de cima sair. Toca num gato para ver o que tem por baixo.</li>
   <li><b>Conquistar uma divisão:</b> quando todos os lugares dela são teus, ficas logo com o peixe do prato. Não o perdes se o rival a tomar depois.</li>
+  <li><b>Lugares especiais:</b> os discos coloridos têm um efeito próprio em cada casa. Acontece ao colocares lá um gato, depois do poder dele. Toca num deles para ver o que faz.</li>
   <li>Ganhas com <b>7 peixes</b> ou ao pôr <b>qualquer gato</b> no cesto rival.</li>
-  <li>Se alguém, na sua vez, não puder tirar nem colocar, a partida acaba e ganha quem tiver mais peixe. Com o mesmo peixe, perde quem ficou sem jogar.</li></ul>
+  <li>Se alguém, na sua vez, não puder tirar cartas nem colocar gatos, a partida acaba e ganha quem tiver mais peixe. Com o mesmo peixe, perde quem ficou sem jogar.</li></ul>
   <p><b>Online:</b> cada pessoa joga no seu dispositivo e só vê a sua mão. Se alguém perder a ligação, a partida espera. O chat só existe durante a partida: não fica guardado.</p>
   <p><b>Câmara:</b> arrasta para rodar e inclinar, usa a roda ou dois dedos para o zoom, e Shift com arrasto (ou dois dedos) para deslocar.</p>
-  <div id="cats"></div><button class="main" id="rulesOk" style="width:100%">Percebi</button></dialog>
+  <h2>Os gatos</h2><div id="cats"></div><h2>Os lugares especiais</h2><ul id="esps"></ul><button class="main" id="rulesOk" style="width:100%">Percebi</button></dialog>
 <dialog id="wait"><h2 id="waitT"></h2><p id="waitP" role="status"></p><div id="waitC"></div><div class="row"><button class="main" id="waitL">Copiar link</button><button id="waitX">Fechar</button></div></dialog>
 <dialog id="pass"><h2 id="passT"></h2><p>Passa o ecrã. A mão só aparece depois de tocares no botão.</p><button class="main" id="passOk" style="width:100%">Já cá estou</button></dialog>
 <dialog id="over"><h2 id="overT"></h2><p id="overP"></p><div class="row"><button class="main" id="again">Jogar outra vez</button><button id="overMenu">Mudar de casa</button></div></dialog>
@@ -195,20 +196,29 @@ footer{display:grid;grid-template:auto minmax(0,1fr) 48px/auto 1fr auto;gap:0 6p
 /* Reino do Sofá: regras, mapas e IA. Sem dependências do render. */
 /* Oito gatos, três cópias de cada. A força (1 a 7) serve para cobrir e para resistir; a Sombra é o joker e conta como 0 a defender. */
 const CATS = {
-  sombra:   {nome:'Sombra',   f:0, poder:'Joker',         txt:'Cobre qualquer rival, mas qualquer rival a pode cobrir.'},
-  novelo:   {nome:'Novelo',   f:1, poder:'Curioso',       txt:'Ao entrar, tiras 2 gatos do monte.'},
-  faisca:   {nome:'Faísca',   f:2, poder:'Corrida',       txt:'Ao entrar, podes colocar mais 1 gato e usar o poder dele.'},
-  trovao:   {nome:'Trovão',   f:3, poder:'Bufar',         txt:'Ao entrar, podes mandar embora 1 rival vizinho, seja qual for a força dele.'},
-  bigodes:  {nome:'Bigodes',  f:4, poder:'Salto',         txt:'Entra em qualquer lugar, mesmo sem ligação ao teu cesto. Para o cesto rival precisa de ligação.'},
-  barao:    {nome:'Barão',    f:5, poder:'Intimidar',     txt:'Ao entrar, o rival perde 1 gato da mão, ao acaso.'},
-  pantufa:  {nome:'Pantufa',  f:6, poder:'Aconchego',     txt:'Ao entrar, tiras 1 gato do monte.'},
-  mimi:     {nome:'Dona Mimi',f:7, poder:'Dona da casa',  txt:'Não tem efeito: é a mais forte de todos.'}
+  sombra:   {nome:'Sombra',   f:0, poder:'Joker',         txt:'Cobre qualquer rival, seja qual for a força. Qualquer rival também a pode cobrir.'},
+  novelo:   {nome:'Novelo',   f:1, poder:'Curioso',       txt:'Ao colocar, tiras 2 cartas do monte.'},
+  faisca:   {nome:'Faísca',   f:2, poder:'Corrida',       txt:'Ao colocar, podes colocar mais 1 gato e usar também o poder dele.'},
+  trovao:   {nome:'Trovão',   f:3, poder:'Bufar',         txt:'Ao colocar, podes expulsar 1 rival vizinho para o descarte, seja qual for a força.'},
+  bigodes:  {nome:'Bigodes',  f:4, poder:'Salto',         txt:'Podes colocá-lo em qualquer lugar, mesmo sem ligação ao teu cesto. O cesto rival precisa sempre de ligação.'},
+  barao:    {nome:'Barão',    f:5, poder:'Intimidar',     txt:'Ao colocar, o rival perde 1 carta da mão, ao acaso.'},
+  pantufa:  {nome:'Pantufa',  f:6, poder:'Aconchego',     txt:'Ao colocar, tiras 1 carta do monte.'},
+  mimi:     {nome:'Dona Mimi',f:7, poder:'Dona da casa',  txt:'Não tem poder, mas é a mais forte: só a Sombra rival a cobre.'}
 };
 /* fora: gatos que saem do monte no início, sem ninguém os ver. Quem começa tem hand gatos; o outro, mais um. */
 const RULES = {copies:3, hand:3, max:8, goal:7, draw:2, fora:4};
 
+/* Lugares especiais: cada casa tem os seus. Usam-se ao colocar lá um gato, depois do poder dele; são sempre opcionais, menos a Manta. */
+const ESP = {
+  guizo:{nome:'Guizo',         curto:'Tiras 1 carta',      txt:'Ao colocar aqui, tiras 1 carta do monte.'},
+  leite:{nome:'Taça de leite', curto:'Recuperas 1 carta',     txt:'Ao colocar aqui, podes recuperar para a mão 1 carta do teu descarte.'},
+  vento:{nome:'Rajada',        curto:'Empurras 1 rival', txt:'Ao colocar aqui, podes empurrar 1 rival vizinho para um lugar ao lado dele, esteja lá quem estiver.'},
+  luar: {nome:'Luar',          curto:'Recolhes 1 gato',     txt:'Ao colocar aqui, podes recolher para a mão 1 outro gato teu que esteja à vista.'},
+  manta:{nome:'Manta',         curto:'Sem poderes',      txt:'Aqui os poderes dos gatos não contam. O Bigodes também não pode saltar para cá.'}
+};
+
 /* Só metade de cada mapa é escrita; a outra metade é a rotação de 180°. */
-function makeMap(id, nome, desc, half, centre, edges, zones){
+function makeMap(id, nome, desc, half, centre, edges, zones, esp, espN){
   const nodes = {}, mir = n => n in centre ? n : n.endsWith('_') ? n.slice(0,-1) : n+'_';
   for (const [k,[x,z]] of Object.entries(half)) { nodes[k]={x,z}; nodes[k+'_']={x:-x,z:-z}; }
   for (const [k,[x,z]] of Object.entries(centre)) nodes[k]={x,z};
@@ -218,30 +228,45 @@ function makeMap(id, nome, desc, half, centre, edges, zones){
   const zs = [];
   for (const z of zones) { zs.push({...z});
     if(!z.self) zs.push({...z, nome:z.nome2||z.nome, tipo:z.tipo2||z.tipo, n:z.n.map(mir),at:[-z.at[0],-z.at[1]]}); }
-  return {id,nome,desc,nodes,adj,zones:zs,home:['H','H_']};
+  return {id,nome,desc,nodes,adj,zones:zs,home:['H','H_'],esp,espN:[...new Set(espN.flatMap(n=>[n,mir(n)]))]};
 }
 const MAPS = [
   makeMap('sala','Sala de estar','Sofá de um lado, estante do outro. Bom para começar.',
-    {H:[0,4.5],a:[-1.9,3.4],b:[0,3.0],c:[1.9,3.4],d:[-2.7,1.6],e:[-.95,1.5],f:[.95,1.5],g:[2.7,1.6],w:[-2.7,0]},
+    {H:[0,4.5],a:[-2.03,3.4],b:[0,3.0],c:[2.03,3.4],d:[-2.7,1.6],e:[-.95,1.5],f:[.95,1.5],g:[2.7,1.6],w:[-2.7,0]},
     {m:[0,0]},
     'H-a H-b H-c a-d a-e b-e b-f c-f c-g d-w g-w_ e-m f-m d-e f-g',
     [{nome:'Tapete',tipo:'rug',n:['b','e','f'],stock:3,at:[0,2]},
-     {nome:'Sofá',nome2:'Estante',tipo:'sofa',tipo2:'shelf',n:['d','w','g_'],stock:4,at:[-2.7,.8]}]),
+     {nome:'Sofá',nome2:'Estante',tipo:'sofa',tipo2:'shelf',n:['d','w','g_'],stock:4,at:[-2.7,.8]}], 'guizo',['w']),
   makeMap('cozinha','Cozinha à noite','Uma ilha ao meio e corredores apertados.',
     {H:[0,4.5],a:[-1.5,3.6],b:[1.5,3.6],c:[-2.7,2.1],d:[0,2.4],e:[2.7,2.1],f:[-1.35,1.0],g:[1.35,1.0],w:[-2.8,.2]},
     {},
     'H-a H-b a-c a-d b-d b-e c-f d-f d-g e-g c-w e-w_ f-g_ g-f_ f-g',
     [{nome:'Ilha',tipo:'counter',n:['f','g','f_','g_'],stock:2,at:[0,0],self:1},
      {nome:'Fogão',nome2:'Lava-loiça',tipo:'stove',tipo2:'sink',n:['c','w'],stock:3,at:[-2.75,1.15]},
-     {nome:'Mesa',tipo:'rug',n:['a','b','d'],stock:3,at:[0,3.35]}]),
+     {nome:'Mesa',tipo:'rug',n:['a','b','d'],stock:3,at:[0,3.35]}], 'leite',['e']),
   makeMap('varanda','Varanda ao sol','Pequena e rápida: quase sempre decide o peixe.',
     {H:[0,4.5],a:[-1.7,3.2],b:[1.7,3.2],c:[-2.6,1.4],d:[0,1.7],e:[2.6,1.4]},
     {m:[-1.2,0],k:[1.2,0]},
     'H-a H-b a-b a-c a-d b-d b-e c-m d-m d-k e-k',
     [{nome:'Horta',tipo:'plant',n:['c','d'],stock:3,at:[-1.3,1.55]},
      {nome:'Toalha',tipo:'sofa',n:['a','b'],stock:2,at:[0,3.2]},
-     {nome:'Sol',tipo:'sun',n:['m','k'],stock:4,at:[0,0],self:1}])
+     {nome:'Sol',tipo:'sun',n:['m','k'],stock:4,at:[0,0],self:1}], 'vento',['e']),
+  makeMap('telhado','Telhado ao luar','Estreito e veloz: o cesto rival fica sempre perto.',
+    {H:[0,4.5],a:[0,3.2],b:[-1.7,2.7],c:[1.7,2.7],d:[-2.7,1],e:[2.7,1],f:[0,1.5]},
+    {m:[0,0]},
+    'H-a H-b H-c a-f b-f c-f b-d c-e f-m d-e_',
+    [{nome:'Telhas',tipo:'roof',n:['a','b','f'],stock:3,at:[-.9,2.35]},
+     {nome:'Claraboia',tipo:'glass',n:['c','e','f'],stock:2,at:[1.65,1.7]},
+     {nome:'Beiral',tipo:'edge',n:['d','e_'],stock:2,at:[-2.7,0]}], 'luar',['m']),
+  makeMap('quarto','Quarto dos miúdos','Uma cama enorme ao meio: quem a tem, manda.',
+    {H:[0,4.5],a:[-1.9,3.5],b:[1.2,3.4],c:[-2.7,1.9],d:[-.4,2.1],e:[2.5,2.2],f:[1.2,.8],g:[-1.5,.5]},
+    {},
+    'H-a H-b a-c b-d b-e a-d c-g d-g d-f e-f f-g_ g-g_',
+    [{nome:'Cama',tipo:'bed',n:['d','f','g'],stock:3,at:[0,1]},
+     {nome:'Secretária',tipo:'desk',n:['b','e'],stock:2,at:[2.55,3.35]},
+     {nome:'Roupeiro',tipo:'closet',n:['a','c'],stock:2,at:[-2.6,2.85]}], 'manta',['g'])
 ];
+const espAt=(s,n)=>MAPS[s.map].espN.includes(n)?MAPS[s.map].esp:null;
 /* m e k trocam entre si na rotação da varanda */
 { const v=MAPS[2]; const e=[['c_','k'],['d_','k'],['d_','m'],['e_','m']];
   for(const k in v.adj) v.adj[k]=v.adj[k].filter(n=>!(['m','k'].includes(k)&&n.endsWith('_'))&&!(k.endsWith('_')&&['m','k'].includes(n)));
@@ -251,11 +276,11 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0
 const fullDeck = () => Object.keys(CATS).flatMap(k=>Array(RULES.copies).fill(k));
 /* cells[n] = {o,k,b}: o gato visível, e em b os que estão por baixo, do fundo para cima. As casas nunca se alteram, trocam-se. */
 function newGame(mapIx, first=0){
-  const m=MAPS[mapIx], s={map:mapIx,turn:first,first,v:3,round:1,dash:false,cells:{},stock:m.zones.map(z=>z.stock),p:[],win:null,why:''};
+  const m=MAPS[mapIx], s={map:mapIx,turn:first,first,v:4,round:1,dash:false,fase:null,fila:[],cells:{},stock:m.zones.map(z=>z.stock),p:[],win:null,why:''};
   for(let i=0;i<2;i++){const deck=shuffle(fullDeck()).slice(RULES.fora); s.p.push({hand:deck.splice(0,RULES.hand+(i===first?0:1)),deck,out:[],fish:0});}
   return s;
 }
-function clone(s){ return {...s,cells:{...s.cells},stock:[...s.stock],p:s.p.map(q=>({hand:[...q.hand],deck:[...q.deck],out:[...q.out],fish:q.fish}))}; }
+function clone(s){ return {...s,cells:{...s.cells},fila:[...s.fila],stock:[...s.stock],p:s.p.map(q=>({hand:[...q.hand],deck:[...q.deck],out:[...q.out],fish:q.fish}))}; }
 function reach(s,p){ const m=MAPS[s.map], seen=new Set([m.home[p]]), q=[m.home[p]], r=new Set();
   while(q.length) for(const n of m.adj[q.pop()]) if(!seen.has(n)){ seen.add(n); r.add(n); if(s.cells[n]?.o===p) q.push(n); }
   r.delete(m.home[p]); return r; }
@@ -263,11 +288,13 @@ const defence = (s,n) => s.cells[n] ? CATS[s.cells[n].k].f : 0;
 /* lugar vazio, gato meu, rival mais fraco (a Sombra cobre qualquer um) ou cesto rival; ligado ao meu cesto, menos o Bigodes */
 function spots(s,k,r){ const p=s.turn, m=MAPS[s.map], foe=m.home[1-p], own=m.home[p], out=[]; r=r||reach(s,p);
   for(const n of k==='bigodes'?Object.keys(m.nodes):r){ if(n===own) continue;
-    if(n===foe){ if(r.has(foe)) out.push(n); continue; }
+    if(n===foe){ if(r.has(foe)) out.push(n); continue; } if(m.esp==='manta'&&!r.has(n)&&m.espN.includes(n)) continue;
     const x=s.cells[n]; if(!x||x.o===p||k==='sombra'||CATS[k].f>CATS[x.k].f) out.push(n); }
   return out; }
 function hissTargets(s,to,p=s.turn){ return MAPS[s.map].adj[to].filter(a=>s.cells[a]&&s.cells[a].o!==p); }
-const canDraw = s => !s.dash && s.p[s.turn].hand.length<RULES.max && s.p[s.turn].deck.length>0;
+/* o Trovão só bufa se o lugar deixar */
+const bufa=(s,k,to)=>k==='trovao'&&to!==MAPS[s.map].home[1-s.turn]&&espAt(s,to)!=='manta';
+const canDraw = s => !s.dash && !s.fase && s.p[s.turn].hand.length<RULES.max && s.p[s.turn].deck.length>0;
 const canPlay = s => { const r=reach(s,s.turn); return s.p[s.turn].hand.some(k=>spots(s,k,r).length); };
 function draw(q){ if(q.hand.length>=RULES.max) return null; 
   const k=q.deck.pop(); if(k) q.hand.push(k); return k||null; }
@@ -275,34 +302,61 @@ function held(s,i){ const z=MAPS[s.map].zones[i], o=s.cells[z.n[0]]?.o; return o
 function cover(s,n,o,k){ const c=s.cells[n]; s.cells[n]=c?{o,k,b:[...(c.b||[]),{o:c.o,k:c.k}]}:{o,k}; }
 /* tira o gato de cima; o que estava por baixo volta a ocupar o lugar */
 function lift(s,n){ const c=s.cells[n], b=c.b?.slice()||[], t=b.pop(); if(t) s.cells[n]=b.length?{...t,b}:{...t}; else delete s.cells[n]; return c; }
+/* dominar uma divisão dá logo o peixe todo do prato; o que se ganhou não se perde. Vê todas: destapar ou empurrar um gato também conta */
+function conquista(s,ev){ const m=MAPS[s.map],p=s.turn;
+  m.zones.forEach((z,i)=>{ const v=s.stock[i],o=v>0?held(s,i):null; if(o!==null){ s.stock[i]=0; s.p[o].fish+=v; ev.push({e:'fish',p:o,z:i,v}); } });
+  for(const o of [p,1-p]) if(s.win===null&&s.p[o].fish>=RULES.goal){ s.win=o; s.why='peixe'; ev.push({e:'win',p:o}); }
+  return s.win!==null; }
+/* o que se pode fazer agora com o lugar especial em uso */
+function espActions(s){ const p=s.turn,q=s.p[p],m=MAPS[s.map],n=s.fase,cheia=q.hand.length>=RULES.max,out=[];
+  if(m.esp==='leite'&&!cheia) for(const k of new Set(q.out)) out.push({t:'esp',k});
+  if(m.esp==='luar'&&!cheia) for(const x in s.cells) if(x!==n&&s.cells[x].o===p) out.push({t:'esp',n:x});
+  if(m.esp==='vento') for(const x of hissTargets(s,n)) for(const to of m.adj[x]) if(!m.home.includes(to)) out.push({t:'esp',n:x,to});
+  return out; }
+/* lugares especiais à espera, pela ordem em que entraram os gatos; depois passa a vez */
+function proximo(s,ev){ const p=s.turn,m=MAPS[s.map]; s.dash=false; s.fase=null;
+  while(s.fila.length){ s.fase=s.fila.shift();
+    if(m.esp==='guizo'){ const n=s.fase,d=draw(s.p[p]); if(d) ev.push({e:'esp',p,n},{e:'draw',p,k:d,from:n}); }
+    else if(espActions(s).length){ ev.push({e:'esp',p,n:s.fase}); return; }
+    s.fase=null; }
+  endTurn(s,ev); }
 /* Altera s e devolve os acontecimentos, para o render os animar. */
 function act(s,a){ const p=s.turn,q=s.p[p],foe=s.p[1-p],ev=[],m=MAPS[s.map];
   if(s.win!==null) return ev;
-  if(a.t==='draw'){ for(let i=0;i<RULES.draw;i++){ const k=draw(q); if(k) ev.push({e:'draw',p,k}); } }
+  if(a.t==='draw'){ for(let i=0;i<RULES.draw;i++){ const k=draw(q); if(k) ev.push({e:'draw',p,k}); } endTurn(s,ev); }
   else if(a.t==='play'){
-    const k=q.hand[a.i], old=s.cells[a.to]; q.hand.splice(a.i,1); s.dash=false;
+    const k=q.hand[a.i], old=s.cells[a.to], tipo=espAt(s,a.to), pode=tipo!=='manta'; q.hand.splice(a.i,1); s.dash=false;
     if(old) ev.push({e:'cover',n:a.to,o:old.o,k:old.k});
     cover(s,a.to,p,k); ev.push({e:'place',n:a.to,p,k});
     if(a.to===m.home[1-p]){ s.win=p; s.why='cesto'; ev.push({e:'win',p}); return ev; }
-    for(let i=k==='novelo'?2:k==='pantufa'?1:0;i>0;i--){ const d=draw(q); if(d) ev.push({e:'draw',p,k:d,by:a.to}); }
-    if(k==='barao'&&foe.hand.length){ const d=foe.hand.splice(Math.random()*foe.hand.length|0,1)[0]; foe.out.push(d); ev.push({e:'discard',p:1-p,k:d,by:a.to}); }
-    if(k==='trovao'&&a.target&&s.cells[a.target]){ const t=lift(s,a.target); foe.out.push(t.k); ev.push({e:'hiss',n:a.target,from:a.to,o:t.o,k:t.k}); }
-    /* dominar uma divisão dá logo o peixe todo do prato; o que se ganhou não se perde. Vê todas: bufar pode destapar um gato meu */
-    m.zones.forEach((z,i)=>{ const v=s.stock[i]; if(v>0&&held(s,i)===p){ s.stock[i]=0; q.fish+=v; ev.push({e:'fish',p,z:i,v}); } });
-    if(q.fish>=RULES.goal){ s.win=p; s.why='peixe'; ev.push({e:'win',p}); return ev; }
-    if(k==='faisca'&&canPlay(s)){ s.dash=true; ev.push({e:'dash',p,by:a.to}); return ev; }
+    if(pode){
+      for(let i=k==='novelo'?2:k==='pantufa'?1:0;i>0;i--){ const d=draw(q); if(d) ev.push({e:'draw',p,k:d,by:a.to}); }
+      if(k==='barao'&&foe.hand.length){ const d=foe.hand.splice(Math.random()*foe.hand.length|0,1)[0]; foe.out.push(d); ev.push({e:'discard',p:1-p,k:d,by:a.to}); }
+      if(k==='trovao'&&a.target&&s.cells[a.target]){ const t=lift(s,a.target); foe.out.push(t.k); ev.push({e:'hiss',n:a.target,from:a.to,o:t.o,k:t.k}); } }
+    if(!pode&&k!=='mimi') ev.push({e:'esp',p,n:a.to});
+    if(conquista(s,ev)) return ev;
+    if(tipo&&pode) s.fila.push(a.to);
+    if(pode&&k==='faisca'&&canPlay(s)){ s.dash=true; ev.push({e:'dash',p,by:a.to}); return ev; }
+    proximo(s,ev);
   }
-  endTurn(s,ev); return ev; }
+  else if(a.t==='esp'){ const n=s.fase;
+    if(m.esp==='leite'){ q.out.splice(q.out.indexOf(a.k),1); q.hand.push(a.k); ev.push({e:'volta',p,k:a.k,n}); }
+    else if(m.esp==='luar'){ const c=lift(s,a.n); q.hand.push(c.k); ev.push({e:'chama',p,k:c.k,n:a.n,from:n}); }
+    else if(m.esp==='vento'){ const c=lift(s,a.n),x=s.cells[a.to]; if(x) ev.push({e:'cover',n:a.to,o:x.o,k:x.k}); cover(s,a.to,c.o,c.k); ev.push({e:'empurra',p:c.o,k:c.k,n:a.to,from:a.n}); }
+    if(conquista(s,ev)) return ev;
+    proximo(s,ev); }
+  else proximo(s,ev);
+  return ev; }
 /* quem não pode tirar nem colocar acaba a partida; com o mesmo peixe, é quem perde */
-function endTurn(s,ev){ s.turn=1-s.turn; s.dash=false; if(s.turn===s.first) s.round++;
+function endTurn(s,ev){ s.turn=1-s.turn; s.dash=false; s.fase=null; s.fila=[]; if(s.turn===s.first) s.round++;
   if(!canDraw(s)&&!canPlay(s)){ const p=s.turn; s.win=s.p[p].fish>s.p[1-p].fish?p:1-p; s.why='fim'; ev.push({e:'win',p:s.win}); return; }
   ev.push({e:'turn',p:s.turn}); }
 
 /* ---- IA: não vê a mão nem o monte reais do adversário. ---- */
-function actions(s){ const q=s.p[s.turn], r=reach(s,s.turn), out=[], seen=new Set();
+function actions(s){ if(s.fase) return [...espActions(s),{t:'end'}]; const q=s.p[s.turn], r=reach(s,s.turn), out=[], seen=new Set();
   if(canDraw(s)) out.push({t:'draw'});
   q.hand.forEach((k,i)=>{ if(seen.has(k)) return; seen.add(k);
-    for(const to of spots(s,k,r)){ const h=k==='trovao'&&to!==MAPS[s.map].home[1-s.turn]?hissTargets(s,to):[];
+    for(const to of spots(s,k,r)){ const h=bufa(s,k,to)?hissTargets(s,to):[];
       if(h.length) for(const target of h) out.push({t:'play',i,to,target}); else out.push({t:'play',i,to}); } });
   if(s.dash) out.push({t:'end'});
   return out; }
@@ -325,7 +379,7 @@ function unseen(s,p,hand){ const l=fullDeck(), tira=k=>{ const i=l.indexOf(k); i
 function imagine(s,p){ const c=clone(s), f=c.p[1-p], pool=unseen(s,1-p,[]), n=f.hand.length;
   f.hand=pool.splice(0,n); f.deck=pool.slice(0,f.deck.length); c.p[p].deck=unseen(s,p,c.p[p].hand).slice(0,c.p[p].deck.length); return c; }
 function bestTurn(s,p,beam){ let front=[{s,first:null}], done=[];
-  for(let d=0;d<4&&front.length;d++){ const next=[];
+  for(let d=0;d<5&&front.length;d++){ const next=[];
     for(const f of front) for(const a of actions(f.s)){ const c=clone(f.s); act(c,a);
       const o={s:c,first:f.first||a,v:score(c,p)}; (c.win!==null||c.turn!==p?done:next).push(o); }
     next.sort((x,y)=>y.v-x.v); front=next.slice(0,beam); }
@@ -334,7 +388,7 @@ function think(real,level){ const p=real.turn;
   if(level===0){ const s=imagine(real,p), l=actions(s).map(a=>{const c=clone(s);act(c,a);return {a,v:score(c,p)+(Math.random()-.5)*70};}).sort((x,y)=>y.v-x.v); return l[0].a; }
   if(level===1) return bestTurn(imagine(real,p),p,6).map(o=>({a:o.first,v:o.v+(Math.random()-.5)*18})).sort((x,y)=>y.v-x.v)[0].a;
   /* Difícil: as mesmas jogadas candidatas em N mundos possíveis, cada uma com a melhor resposta rival. */
-  const N=8, id=a=>a.t+(a.t==='play'?real.p[p].hand[a.i]+a.to+(a.target||''):''), cand=new Map(), worlds=[];
+  const N=8, id=a=>[a.t,a.t==='play'?real.p[p].hand[a.i]:a.k,a.n,a.to,a.target].join(), cand=new Map(), worlds=[];
   for(let k=0;k<N;k++){ const s=imagine(real,p), w=new Map(); worlds.push(w);
     for(const o of bestTurn(s,p,10)){ const key=id(o.first), l=w.get(key)||[]; if(l.length<2) l.push(o); w.set(key,l);
       if(l.length===1&&l[0]===o){ const c=cand.get(key)||{a:o.first,t:0,n:0}; c.t+=o.v; c.n++; cand.set(key,c); } } }
@@ -361,6 +415,8 @@ try{ T=await import('three');
 let renderer;
 try{ renderer=new T.WebGLRenderer({canvas:$('gl'),antialias:false,powerPreference:'high-performance'}); }
 catch(e){ $('tip').textContent='Este browser não tem WebGL 2 ativo, e o jogo precisa dele.'; throw e; }
+/* se a placa gráfica ficar sem memória, o jogo recarrega e retoma a partida guardada (no máximo uma vez por minuto) */
+$('gl').addEventListener('webglcontextlost',()=>{ let t=0;try{t=+sessionStorage.getItem('sofa-gl')||0;if(Date.now()-t>6e4)sessionStorage.setItem('sofa-gl',Date.now());}catch{t=Date.now();} if(Date.now()-t>6e4) location.reload(); else $('tip').textContent='A placa gráfica ficou sem memória. Fecha outras janelas e recarrega a página: a partida está guardada.'; });
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap; renderer.toneMapping=T.NoToneMapping; renderer.outputColorSpace=T.LinearSRGBColorSpace;
 const touch=matchMedia('(pointer:coarse)').matches;
 const half={type:T.HalfFloatType,format:T.RGBAFormat,colorSpace:T.NoColorSpace,generateMipmaps:false};
@@ -378,8 +434,26 @@ const brightM=pass({t:hdr.texture,px:new T.Vector2(),k:3.},`uniform sampler2D t;
   void main(){gl_FragColor=vec4((g(vec2(-1.,-1.))+g(vec2(1.,-1.))+g(vec2(-1.,1.))+g(vec2(1.,1.)))*.25,1.);}`);
 const blurM=pass({t:null,px:new T.Vector2()},`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,v).rgb*.227;
   c+=(texture2D(t,v+px*1.385).rgb+texture2D(t,v-px*1.385).rgb)*.316;c+=(texture2D(t,v+px*3.231).rgb+texture2D(t,v-px*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}`);
-const outM=pass({t:hdr.texture,ao:aoB.texture,b0:bl[0].a.texture,b1:bl[1].a.texture,vig:.32,lut:null,ctr:new T.Vector2(.5,.5)},`uniform sampler2D t,ao,b0,b1,lut;uniform float vig;uniform vec2 ctr;
-  void main(){float o=texture2D(ao,v).r;vec3 c=texture2D(t,v).rgb*mix(vec3(1.),vec3(.5,.36,.32),(1.-o)*.55);c+=texture2D(b0,v).rgb*.1+texture2D(b1,v).rgb*.14;
+/* AR: luz volumétrica. Percorre o ar entre a câmara e a cena (profundidade real) e soma o que cada troço espalha:
+   feixes do sol ou da lua, luz que sobe das claraboias com a grelha e os gatos recortados, e o halo dos candeeiros. */
+const volA=rt(), volB=rt(), ARN=touch?10:20, vazio4=n=>Array.from({length:n},()=>new T.Vector4()), vazio3=n=>Array.from({length:n},()=>new T.Vector3());
+const volM=pass({d:hdr.depthTexture,vp:new T.Matrix4(),eye:new T.Vector3(),L:new T.Vector3(0,1,0),sc:new T.Vector3(),esc:.5,te:0,bx:vazio4(2),by:vazio4(2),bc:new T.Vector3(),lp:vazio4(6),lc:vazio3(6),gel:null},`uniform highp sampler2D d;uniform sampler2D gel;uniform mat4 vp;uniform vec3 eye,L,sc,bc;uniform float esc,te;uniform vec4 bx[2],by[2],lp[6];uniform vec3 lc[6];
+  float h2(vec2 p){p=fract(p*vec2(.1031,.103));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+  float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
+  void main(){vec4 q=vp*vec4(vec3(v,texture2D(d,v).r)*2.-1.,1.);vec3 r=q.xyz/q.w-eye;float fim=length(r);r/=fim;
+  float ta=max(0.,(3.6-eye.y)/min(r.y,-1e-3)),tb=min(fim,60.);vec3 s=vec3(0.);
+  if(tb>ta){float n=float(${ARN}),dt=(tb-ta)/n,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    for(int i=0;i<${ARN};i++){vec3 p=eye+r*(ta+(float(i)+j)*dt);float y=p.y;
+      if(sc.r+sc.g>0.){vec2 u=(p.xz-L.xz/L.y*y)*esc;float f=vn(u+te*.02)*.62+vn(u*2.3-te*.03+7.)*.38;s+=sc*smoothstep(.5,.78,f)*smoothstep(3.6,1.6,y)*dt;}
+      for(int k=0;k<2;k++){vec4 b=bx[k],c=by[k];float e=y-c.x;if(c.w<=0.||e<0.)continue;
+        vec2 u=(p.xz-b.xy)/(b.zw*(1.+c.y*e));vec2 w=smoothstep(vec2(1.02+e*.16),vec2(.94-e*.2),abs(u));if(w.x*w.y<=0.)continue;
+        vec2 g=vec2(u.x,-u.y)*sign(c.w)*(k==1?-1.:1.)*.5+.5;float po=.8+.4*vn(p.xz*2.4+vec2(y*1.7-te*.12,te*.05));
+        s+=bc*c.w*w.x*w.y*pow(textureLod(gel,g,min(4.,.4+e*1.1)).r,1.8)*exp(-e*c.z)*po*dt;} } }
+  for(int k=0;k<6;k++){if(lp[k].w<=0.)continue;vec3 m=eye-lp[k].xyz;float b=dot(m,r),h=sqrt(max(dot(m,m)-b*b,.012));s+=lc[k]*lp[k].w*(atan((fim+b)/h)-atan(b/h))/h*pow(smoothstep(1.5,.0,h),1.6);}
+  gl_FragColor=vec4(s,1.);}`);
+const AR={on:true};
+const outM=pass({t:hdr.texture,vo:volA.texture,ar:1,ao:aoB.texture,b0:bl[0].a.texture,b1:bl[1].a.texture,vig:.32,lut:null,ctr:new T.Vector2(.5,.5)},`uniform sampler2D t,ao,b0,b1,lut,vo;uniform float vig,ar;uniform vec2 ctr;
+  void main(){float o=texture2D(ao,v).r;vec3 c=texture2D(t,v).rgb*mix(vec3(1.),vec3(.5,.36,.32),(1.-o)*.55);c+=texture2D(b0,v).rgb*.1+texture2D(b1,v).rgb*.14+texture2D(vo,v).rgb*ar;
   c*=1.-vig*smoothstep(.3,.95,length(v-ctr)*1.25);
   /* a mesma curva de cor dos renders do Blender (AgX), numa tabela 32x32x32 */
   vec3 q=clamp((log2(max(c,vec3(1e-6))/.18)+10.)/16.,0.,1.)*31.;float b=floor(q.b),fb=q.b-b;vec2 p=vec2((q.r+.5)/1024.,(q.g+.5)/32.);
@@ -387,12 +461,15 @@ const outM=pass({t:hdr.texture,ao:aoB.texture,b0:bl[0].a.texture,b1:bl[1].a.text
   gl_FragColor.rgb+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;}`,true);
 const quad=new T.Mesh(new T.PlaneGeometry(2,2),outM), qs=new T.Scene(), qc=new T.OrthographicCamera(-1,1,1,-1,0,1); quad.frustumCulled=false; qs.add(quad);
 const blit=(m,to)=>{quad.material=m;renderer.setRenderTarget(to);renderer.render(qs,qc);};
-function sizeTargets(w,h){ hdr.setSize(w,h); const s=(t,d)=>t.setSize(Math.max(1,w/d|0),Math.max(1,h/d|0)); refl.setSize(Math.max(1,w/(touch?3:2)|0),Math.max(1,h/(touch?3:2)|0)); s(aoA,2);s(aoB,2); for(const l of bl){s(l.a,l.d);s(l.b,l.d);} aoBlurM.uniforms.px.value.set(1/aoA.width,1/aoA.height); }
+function sizeTargets(w,h){ hdr.setSize(w,h); const s=(t,d)=>t.setSize(Math.max(1,w/d|0),Math.max(1,h/d|0)); refl.setSize(Math.max(1,w/(touch?3:2)|0),Math.max(1,h/(touch?3:2)|0)); s(aoA,2);s(aoB,2);s(volA,touch?3:2);s(volB,touch?3:2); for(const l of bl){s(l.a,l.d);s(l.b,l.d);} aoBlurM.uniforms.px.value.set(1/aoA.width,1/aoA.height); }
 function renderHDR(sc,cam){
   const twin=sc===scene&&drawReflection(); if(twin)renderer.shadowMap.autoUpdate=false; renderer.setRenderTarget(hdr); renderer.render(sc,cam); renderer.shadowMap.autoUpdate=true;
   aoM.uniforms.pi.value.copy(cam.projectionMatrixInverse); aoM.uniforms.p.value.copy(cam.projectionMatrix); blit(aoM,aoA); blit(aoBlurM,aoB);
   for(const l of bl){ brightM.uniforms.px.value.set(l.d/4/hdr.width,l.d/4/hdr.height); blit(brightM,l.a);
     for(let i=0;i<2;i++){ blurM.uniforms.t.value=l.a.texture; blurM.uniforms.px.value.set(1/l.a.width,0); blit(blurM,l.b); blurM.uniforms.t.value=l.b.texture; blurM.uniforms.px.value.set(0,1/l.a.height); blit(blurM,l.a); } }
+  const vu=volM.uniforms; outM.uniforms.ar.value=AR.on?1:0;
+  if(AR.on){ vu.vp.value.copy(cam.matrixWorld).multiply(cam.projectionMatrixInverse); vu.eye.value.setFromMatrixPosition(cam.matrixWorld); vu.te.value=calm?0:performance.now()*.001; blit(volM,volA);
+    for(const k of[1,2]){ blurM.uniforms.t.value=volA.texture; blurM.uniforms.px.value.set(k/volA.width,0); blit(blurM,volB); blurM.uniforms.t.value=volB.texture; blurM.uniforms.px.value.set(0,k/volA.height); blit(blurM,volA); } }
   blit(outM,null); }
 
 const scene=new T.Scene(), camera=new T.PerspectiveCamera(28,1,1,90);
@@ -431,7 +508,10 @@ uniform vec3 uR,uU;uniform vec4 uQ;varying vec2 vU;
 attribute float fur;uniform float uN;varying vec3 vP;varying float vH,vL;
 #endif
 #ifdef GATO
-attribute vec2 uvg;varying vec3 vNo,vEye;
+varying vec3 vNo,vEye;
+#endif
+#if defined(GATO)||defined(TX)
+attribute vec2 uvg;
 #endif
 #ifdef CHAO
 uniform mat4 uRef;varying vec4 vRef;varying vec3 vWo;
@@ -440,8 +520,11 @@ void main(){ vec3 transformed=position;
 #ifdef PELO
   vH=(float(gl_InstanceID)+1.)/uN;vP=position;vL=fur;transformed+=normal*fur*vH+vec3(sin(position.x*9.+position.z*7.),-.6,cos(position.z*8.+position.y*5.))*fur*vH*vH*.18;
 #endif
+#if defined(GATO)||defined(TX)
+  vU=uvg;
 #ifdef GATO
-  vU=uvg;vNo=normalMatrix*normal;
+  vNo=normalMatrix*normal;
+#endif
 #else
   vU=vec2((dot(position,uR)-uQ.x)/(uQ.y-uQ.x),1.-(dot(position,uU)-uQ.z)/(uQ.w-uQ.z));
 #endif
@@ -463,19 +546,45 @@ const FS=`#include <common>
 uniform sampler2D map;uniform float uG;uniform vec3 uT,uS;varying vec2 vU;
 #ifdef PELO
 uniform float uD;varying vec3 vP;varying float vH,vL;
+#ifdef CLAREIRA
+uniform vec3 uCl[24],uR,uU;uniform vec4 uQ;
+#endif
 vec3 h33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
 #endif
 #ifdef GATO
 varying vec3 vNo,vEye;uniform vec3 uRim;
 #endif
 #ifdef CHAO
+#ifdef TELHA
+uniform sampler2D tRel;uniform vec3 uSol,uLua;uniform vec4 uBar;
+#endif
 uniform sampler2D tRef;uniform float uOn,uSh,uFo;uniform vec4 uFu;varying vec4 vRef;varying vec3 vWo;
 #endif
 void main(){ float a=1.;
+#ifdef CLAREIRA
+  /* debaixo das bases e dos pratos, a relva vai buscar a cor à do lado (senão ficava com a cor deles) e escurece com a sombra */
+  vec2 uv=vU;float so=1.;for(int i=0;i<24;i++){vec2 e=vP.xz-uCl[i].xy;float l=max(length(e),1e-3),R=uCl[i].z;if(l<R){vec3 w=vec3(uCl[i].x,vP.y,uCl[i].y)+vec3(e.x,0.,e.y)/l*(R*1.1+(R-l)*.3);uv=vec2((dot(w,uR)-uQ.x)/(uQ.y-uQ.x),1.-(dot(w,uU)-uQ.z)/(uQ.w-uQ.z));so=mix(.4,.95,smoothstep(.6,1.,l/R));}}
+#else
+#define uv vU
+#endif
 #ifdef CHAO
   if(uFu.y>uFu.x&&vWo.x>uFu.x&&vWo.x<uFu.y&&vWo.z>uFu.z&&vWo.z<uFu.w)discard;
 #endif
-  vec3 c=texture2D(map,vU).rgb;c*=c*uG;
+  vec3 c=texture2D(map,uv).rgb;c*=c*uG;
+#ifdef CLAREIRA
+  c*=so;
+#endif
+#ifdef TELHA
+  /* relevo das telhas calculado ao vivo: ardósia no telhado, barro nos dois painéis (o segundo está rodado) */
+  vec2 pb=vWo.z<0.?-vWo.xz:vWo.xz;bool br=pb.x>uBar.x&&pb.x<uBar.y&&pb.y>uBar.z&&pb.y<uBar.w;
+  float pe=br?2.72:4.8;vec2 ur=br?vec2(pb.x-uBar.x,uBar.w-pb.y)/pe:vec2(vWo.x+8.6,10.7-vWo.z)/pe,dx=dFdx(ur),dy=dFdy(ur);vec2 st=vec2(1.5/1024.,0.),sg=vWo.z<0.&&br?vec2(-1.):vec2(1.);
+#define RL(o) mix(textureGrad(tRel,ur+o,dx,dy).r,textureGrad(tRel,ur+o,dx,dy).g,br?1.:0.)
+#define RF(o) textureGrad(tRel,(ur+o)*5.3,dx*5.3,dy*5.3).r
+  float h0=RL(vec2(0.)),hx=RL(st.xy)-RL(-st.xy)+(RF(st.xy)-RF(-st.xy))*.22,hy=RL(st.yx)-RL(-st.yx)+(RF(st.yx)-RF(-st.yx))*.22;
+  vec3 nr=normalize(vec3(-hx*sg.x*4.2,1.,hy*sg.y*4.2)),ve=normalize(cameraPosition-vWo);
+  float dl=max(dot(nr,uSol),0.)/uSol.y;vec3 bril=uLua*(pow(max(dot(nr,normalize(uSol+ve)),0.),38.)*.55+pow(1.-max(dot(nr,ve),0.),4.)*.25);
+  float pt=clamp(1.-length(max(abs(dx),abs(dy)))*90.,0.,1.);bril*=pt;c=c*mix(1.,dl,.35*pt)+uLua*.012*dl*h0;c+=bril*h0;
+#endif
 #ifdef PELO
   vec3 q=vP*uD,f=h33(floor(q)+91.);float fd=length(fract(q)-.5-(f-.5)*.5),fw=.8*(1.-vH/(.62+.38*f.x));
   a=vL<.004?0.:clamp((fw-fd)/max(fwidth(fd),.08)+.5,0.,1.);if(a<.03)discard;c*=mix(.72,1.1,vH)*(.92+.16*f.y);
@@ -493,7 +602,7 @@ void main(){ float a=1.;
   gl_FragColor=vec4(c,a); }`;
 const branco=new T.Color(1,1,1);
 function pinta(map,G,def,u){ const m=new T.ShaderMaterial({lights:true,side:T.DoubleSide,defines:Object.fromEntries(def.map(k=>[k,1])),uniforms:T.UniformsUtils.clone(T.UniformsLib.lights),vertexShader:VS,fragmentShader:FS}); if(def.includes('PELO')){m.alphaToCoverage=true;m.side=T.FrontSide;}
-  Object.assign(m.uniforms,{map:{value:map},uG:{value:G},uR:{value:null},uU:{value:null},uQ:{value:null},uT:tinta,uS:sombra,uRim:contra,uN:shells,uD:{value:80},tRef:{value:refl.texture},uRef:{value:refM},uOn:refOn,uSh:{value:0},uFo:{value:2},uFu:{value:new T.Vector4()}}); for(const k in u)m.uniforms[k].value=u[k]; return m; }
+  Object.assign(m.uniforms,{map:{value:map},uG:{value:G},uR:{value:null},uU:{value:null},uQ:{value:null},uT:tinta,uS:sombra,uRim:contra,uN:shells,uD:{value:80},tRef:{value:refl.texture},uRef:{value:refM},uOn:refOn,uSh:{value:0},uFo:{value:2},uFu:{value:new T.Vector4()}}); for(const k in u)(m.uniforms[k]||(m.uniforms[k]={value:null})).value=u[k]; return m; }
 /* por casa: cor da luz nas peças, cor das sombras e contraluz */
 const tinta={value:new T.Color()}, sombra={value:new T.Color()}, contra={value:new T.Color()};
 function camadas(g,m){ const i=new T.InstancedBufferGeometry(); i.index=g.index; for(const k in g.attributes)i.setAttribute(k,g.attributes[k]); i.instanceCount=shells.value; furs.add(i); const o=new T.Mesh(i,m); o.frustumCulled=false; return o; }
@@ -502,29 +611,47 @@ function camadas(g,m){ const i=new T.InstancedBufferGeometry(); i.index=g.index;
 const CASA={
   sala:{sol:[-7,10,-5],tinta:[1.42,1.3,1.16],sombra:[.5,.44,.46],contra:[.5,.7,1.1],fundo:'#2a1a12',brilho:.22,foco:2.2,meio:0,alt:[[-1.55,1.55,.9,3.6,.06],[-1.55,1.55,-3.6,-.9,.06],[-3.3,-2.1,-2.2,2.2,.3],[2.1,3.3,-2.2,2.2,.32]],pelo:[['perto',-1.55,1.55,.9,3.6,.01,.05,46],['perto',-1.55,1.55,-3.6,-.9,.01,.05,46]]},
   cozinha:{sol:[-4.5,10,4],tinta:[1.3,1.12,.98],sombra:[.46,.4,.5],contra:[.45,.75,1.3],fundo:'#14131f',brilho:.3,foco:1.6,meio:1.1,alt:[[-1.95,1.95,-1.6,1.6,.42],[-3.4,-2.1,-.4,2.7,.38],[2.1,3.4,-2.7,.4,.38],[-2.1,2.1,1.8,4.2,.06],[-2.1,2.1,-4.2,-1.8,.06]],teto:(x,y)=>x>-5.5&&x<-4.6&&y>2.95,pelo:[]},
-  varanda:{sol:[-7,9,4.5],tinta:[1.42,1.36,1.24],sombra:[.42,.42,.56],contra:[.9,.8,.6],fundo:'#5d8a34',brilho:.05,foco:3,meio:0,alt:[[-3.2,.6,.8,2.3,.3],[-.6,3.2,-2.3,-.8,.3],[-2.3,2.3,2.6,3.8,.3],[-2.3,2.3,-3.8,-2.6,.3],[-1.8,1.8,-.6,.6,.06]],pelo:[['cima',-3.1,.5,.9,2.2,.2,.1,34],['cima',-.5,3.1,-2.2,-.9,.2,.1,34],['perto',-1.8,1.8,-.6,.6,.01,.05,46],['cima',-2.24,2.24,2.68,3.72,.278,.02,60],['cima',-2.24,2.24,-3.72,-2.68,.278,.02,60]]}
+  varanda:{sol:[-7,9,4.5],tinta:[1.42,1.36,1.24],sombra:[.42,.42,.56],contra:[.9,.8,.6],fundo:'#5d8a34',brilho:.05,foco:3,meio:0,alt:[[-3.2,.6,.8,2.3,.3],[-.6,3.2,-2.3,-.8,.3],[-2.3,2.3,2.6,3.8,.3],[-2.3,2.3,-3.8,-2.6,.3],[-1.8,1.8,-.6,.6,.06]],pelo:[['cima',-3.1,.5,.9,2.2,.2,.1,34],['cima',-.5,3.1,-2.2,-.9,.2,.1,34],['perto',-1.8,1.8,-.6,.6,.01,.05,46],['cima',-2.24,2.24,2.68,3.72,.278,.02,60],['cima',-2.24,2.24,-3.72,-2.68,.278,.02,60]]},
+  telhado:{sol:[-9,8.5,-6],tinta:[.72,.86,1.3],sombra:[.3,.34,.6],contra:[1.3,.8,.4],fundo:'#1c2f78',lua:[.55,.72,1.25],barro:[-2.16,.48,1.04,3.68],brilho:.35,foco:2.2,meio:0,alt:[[-2.2,.52,1,3.72,.06],[-.52,2.2,-3.72,-1,.06],[1.02,3.3,.46,3.3,.17],[-3.3,-1.02,-3.3,-.46,.17],[-3.3,-2.2,-.42,1.58,.17],[2.2,3.3,-1.58,.42,.17],[-.56,.56,-.56,.56,.4]],pelo:[]},
+  quarto:{sol:[-7,9,6],tinta:[1.36,1.28,1.2],sombra:[.52,.48,.6],contra:[.7,.7,1.1],fundo:'#2a2440',brilho:.2,foco:2.4,meio:0,alt:[[-2,2,-2.7,2.7,.27],[.72,3.1,2.92,3.92,.2],[2.04,3.1,1.7,3,.2],[-3.25,-1.4,3.02,4.02,.24],[-3.25,-2.2,1.4,3.1,.24],[-3.1,-.72,-3.92,-2.92,.2],[-3.1,-2.04,-3,-1.7,.2],[1.4,3.25,-4.02,-3.02,.24],[2.2,3.25,-3.1,-1.4,.24]],pelo:[]}
 };
+/* o ar de cada casa: s = feixes do sol ou da lua [cor, força, frequência]; claras = claraboias (retângulo, altura de saída, abertura, queda, força); luzes = halos [x,y,z,força,cor] */
+const AMB={
+  sala:{s:['#ffc88a',.022,.62],luzes:[[-5.5,2.2,-5.3,0.04,'#ffb060']]},
+  cozinha:{s:['#8fb4ff',.012,.7]},
+  varanda:{s:['#ffe0a0',.018,.55]},
+  telhado:{s:['#7fa0ff',.012,.5],cor:'#ffab52',claras:[[2.16,1.88,1.06,1.34,.14,.2,1.15,.27],[-2.16,-1.88,1.06,1.34,.14,.2,1.15,.27]],luzes:[[-5.0,.62,.1,0.052,'#ffb45a'],[-2.45,.1,2.6,0.02,'#ffc268'],[2.45,.1,-2.6,0.02,'#ffc268'],[-1.6,.1,3.9,0.02,'#ffc268'],[4.2,.32,5.4,0.064,'#ffae58']]},
+  quarto:{s:['#ffe6c0',.02,.6],luzes:[[-6.5,1.7,-1.6,0.036,'#ffdf8a'],[-5.2,1.3,2.6,0.024,'#ffcc70']]}
+};
+/* o que recorta a luz da claraboia: a grelha e os dois gatos da sala de baixo */
+const recorte=(()=>{ const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d'),W=256/2.12,H=320/2.68;x.fillStyle='#fff';x.fillRect(0,0,256,320);
+  const gato=(u,v,s,i)=>{const X=u*256,Y=320-v*320,k=s*W;x.fillStyle=x.strokeStyle='#0c0c0c';x.beginPath();x.ellipse(X,Y,.26*k,.3*k,0,0,7);x.fill();x.beginPath();x.ellipse(X,Y-.36*k,.19*k,.17*k,0,0,7);x.fill();for(const e of[-1,1]){x.beginPath();x.moveTo(X+e*.19*k,Y-.38*k);x.lineTo(X+e*.16*k,Y-.64*k);x.lineTo(X+e*.02*k,Y-.5*k);x.fill();}x.lineWidth=.08*k;x.beginPath();x.arc(X+i*.3*k,Y+.12*k,.2*k,0,Math.PI);x.stroke();};
+  gato(.5,.42,1,1);gato(.84,.64,.75,-1); x.fillStyle='#000';for(const i of[1,2])x.fillRect(256*i/3-4,0,8,320);for(const i of[1,2,3])x.fillRect(0,320*i/4-4,256,8);
+  const t=new T.CanvasTexture(c);t.colorSpace=T.NoColorSpace;return t; })(); volM.uniforms.gel.value=recorte;
+function ambiente(id){ const a=AMB[id],u=volM.uniforms,k3=(c,f)=>{const q=col(c);return new T.Vector3(q.r*f,q.g*f,q.b*f);}; u.L.value.set(...CASA[id].sol).normalize(); u.sc.value.copy(k3(a.s[0],a.s[1])); u.esc.value=a.s[2]; if(a.cor)u.bc.value.copy(k3(a.cor,1));
+  for(let i=0;i<2;i++){const q=a.claras?.[i];u.bx.value[i].set(...(q?q.slice(0,4):[0,0,1,1]));u.by.value[i].set(...(q?q.slice(4):[0,0,0,0]));} for(let i=0;i<6;i++){const q=a.luzes?.[i];u.lp.value[i].set(...(q?q.slice(0,4):[0,0,0,0]));if(q)u.lc.value[i].copy(k3(q[4],1));} }
 let house=null,boxes=[],ringMesh={},stockMesh=[],sides={},fishG=null,fishM=null;
 const heightAt=(x,z)=>{let h=0;for(const b of boxes)if(x>b[0]&&x<b[1]&&z>b[2]&&z<b[3])h=Math.max(h,b[4]);return h;};
 const ringG=new T.TorusGeometry(.54,.035,10,56), prontas={}, cardume=[[0,.068,-.12,.1,.1],[.02,.07,.01,3.24,.06],[-.01,.075,.12,-.06,-.12],[.02,.135,-.045,.35,.04],[-.02,.14,.06,3,.1]];
 const tresV=a=>new T.Vector3(...a);
-async function trazCasa(id){ const [J,b]=await abre(id), q={}, nomes=Object.keys(J.fotos); (await Promise.all(nomes.map(n=>imagem(`${id}_${n}.webp`,touch?1024:0)))).forEach((t,i)=>q[nomes[i]]=t);
-  const o=CASA[id],g=new T.Group(),lados={},proj=n=>({uR:tresV(J.fotos[n].r),uU:tresV(J.fotos[n].u),uQ:new T.Vector4(...J.fotos[n].ret)}),M={},mt=n=>M[n]||(M[n]=pinta(q[n],J.R,[],proj(n))),lado=k=>{if(!lados[k])g.add(lados[k]=new T.Group());return lados[k];};
+const clareiras=id=>{ const m=MAPS.find(m=>m.id===id),v=[...Object.values(m.nodes).map(p=>new T.Vector3(p.x,p.z,.485)),...m.zones.map(z=>new T.Vector3(z.at[0],z.at[1],.385))]; while(v.length<24)v.push(new T.Vector3(99,99,0)); return v.slice(0,24); };
+async function trazCasa(id){ const [J,b]=await abre(id), q={}, nomes=[...Object.keys(J.fotos),'tx',...(CASA[id].lua?['rel']:[])]; (await Promise.all(nomes.map(n=>imagem(`${id}_${n}.webp`,touch?(n==='tx'?2048:1024):0)))).forEach((t,i)=>q[nomes[i]]=t);
+  const o=CASA[id],g=new T.Group(),lados={},proj=n=>({uR:tresV(J.fotos[n].r),uU:tresV(J.fotos[n].u),uQ:new T.Vector4(...J.fotos[n].ret)}),mt=pinta(q.tx,J.R,['TX'],{}),lado=k=>{if(!lados[k])g.add(lados[k]=new T.Group());return lados[k];};
   /* o.teto(x,y,z): o que pende do teto esconde-se com a parede do seu lado, para não tapar o tabuleiro */
-  const movel=[]; for(const d of J.ch){ const P=posic(b,d),ix=soma(b,d.o+d.n*6,d.k,1),fica=[],teto=[];
-    const por=(i,k,movelX)=>{ if(!i.length)return; const e=new T.BufferGeometry(); e.setAttribute('position',P); e.setIndex(new T.BufferAttribute(i===fica&&!teto.length?ix:new ix.constructor(i),1)); const m=new T.Mesh(e,mt(d.v)); m.receiveShadow=true; lado(k).add(m); if(movelX)movel.push(m); };
+  const movel=[]; for(const d of J.ch){ const P=posic(b,d),uv=new T.BufferAttribute(soma(b,d.o+d.n*6,d.n,2),2,true),ix=soma(b,d.o+d.n*10,d.k,1),fica=[],teto=[];
+    const por=(i,k,movelX)=>{ if(!i.length)return; const e=new T.BufferGeometry(); e.setAttribute('position',P); e.setAttribute('uvg',uv); e.setIndex(new T.BufferAttribute(i===fica&&!teto.length?ix:new ix.constructor(i),1)); const m=new T.Mesh(e,mt); m.receiveShadow=true; lado(k).add(m); if(movelX)movel.push(m); };
     if(o.teto&&(d.g==='x-'||!d.g||d.g==='c')) for(let i=0;i<ix.length;i+=3){ const v=ix[i]; (o.teto(P.getX(v),P.getY(v),P.getZ(v))?teto:fica).push(ix[i],ix[i+1],ix[i+2]); } else for(const i of ix)fica.push(i);
     por(fica,{mx:'x-','mz-':'z-','mz+':'z+'}[d.g]||'c',d.g==='x-'); por(teto,'x-',false); }
   /* o lado de cá é o de lá, rodado meia volta: só aparece quando se roda a câmara */
   if(lados['x-']){ const w=lados['x+']=lados['x-'].clone(); for(const m of movel)w.add(m.clone()); w.rotation.y=Math.PI; w.position.x=o.meio*2; g.add(w); }
-  const fl=floorMesh_(q,J,o,proj); g.add(fl);
-  for(const [n,x0,x1,z0,z1,y,len,dens] of o.pelo){ const e=new T.PlaneGeometry(x1-x0,z1-z0).rotateX(-Math.PI/2).translate((x0+x1)/2,y,(z0+z1)/2); e.setAttribute('fur',new T.BufferAttribute(new Float32Array(4).fill(len),1)); const m=camadas(e,pinta(q[n],J.R,['PELO'],{...proj(n),uD:dens})); m.receiveShadow=true; g.add(m); }
+  const fl=J.fotos.perto?floorMesh_(q,J,o,proj):null; if(fl)g.add(fl);
+  for(const [n,x0,x1,z0,z1,y,len,dens] of o.pelo){ const e=new T.PlaneGeometry(x1-x0,z1-z0).rotateX(-Math.PI/2).translate((x0+x1)/2,y,(z0+z1)/2); e.setAttribute('fur',new T.BufferAttribute(new Float32Array(4).fill(len),1)); const m=camadas(e,pinta(q[n],J.R,n==='cima'?['PELO','CLAREIRA']:['PELO'],{...proj(n),uD:dens,uCl:clareiras(id)})); m.receiveShadow=true; g.add(m); }
   return {g,lados,fl,fim(){ g.traverse(m=>{if(m.geometry){furs.delete(m.geometry);m.geometry.dispose();}m.material?.dispose();}); for(const k in q){q[k].image.close?.();q[k].dispose();} }}; }
-function floorMesh_(q,J,o,proj){ const fl=new T.Group(),P=J.fotos.perto.ret,at=(n,y,fu)=>{const [x0,x1,b0,b1]=J.fotos[n].ret,e=new T.PlaneGeometry(x1-x0,b1-b0).rotateX(-Math.PI/2).translate((x0+x1)/2,y,-(b0+b1)/2),m=new T.Mesh(e,pinta(q[n],J.R,['CHAO'],{...proj(n),uSh:o.brilho,uFo:o.foco,...(fu?{uFu:fu}:{})}));m.receiveShadow=true;fl.add(m);};
+function floorMesh_(q,J,o,proj){ const fl=new T.Group(),P=J.fotos.perto.ret,at=(n,y,fu)=>{const [x0,x1,b0,b1]=J.fotos[n].ret,e=new T.PlaneGeometry(x1-x0,b1-b0).rotateX(-Math.PI/2).translate((x0+x1)/2,y,-(b0+b1)/2),m=new T.Mesh(e,pinta(q[n],J.R,q.rel?['CHAO','TELHA']:['CHAO'],{...proj(n),uSh:o.brilho,uFo:o.foco,...(fu?{uFu:fu}:{}),...(q.rel?{tRel:q.rel,uSol:new T.Vector3(...o.sol).normalize(),uLua:new T.Vector3(...o.lua),uBar:new T.Vector4(...o.barro)}:{})}));m.receiveShadow=true;fl.add(m);};
   at('perto',0); at('longe',0,new T.Vector4(P[0],P[1],-P[3],-P[2])); return fl; }
 let pedido=0; const aCarregar=v=>document.body.classList.toggle('carrega',v);
 function buildHouse(ix){ if(house){scene.remove(house);house.traverse(o=>{if(o.isMesh&&o.geometry===ringG)o.material.dispose();});} for(const n in ringMesh)delete ringMesh[n];
-  const m=MAPS[ix],o=CASA[m.id],g=house=new T.Group(),meu=++pedido; boxes=o.alt; ringMesh={}; stockMesh=[]; sides={}; floorMesh=null; scene.add(g); scene.background=col(o.fundo); sun.position.set(...o.sol).normalize().multiplyScalar(16); tinta.value.setRGB(...o.tinta); sombra.value.setRGB(...o.sombra); contra.value.setRGB(...o.contra);
+  const m=MAPS[ix],o=CASA[m.id],g=house=new T.Group(),meu=++pedido; ambiente(m.id); boxes=o.alt; ringMesh={}; stockMesh=[]; sides={}; floorMesh=null; scene.add(g); scene.background=col(o.fundo); sun.position.set(...o.sol).normalize().multiplyScalar(16); tinta.value.setRGB(...o.tinta); sombra.value.setRGB(...o.sombra); contra.value.setRGB(...o.contra);
   for(const z of m.zones){ const pr=new T.Group(); pr.position.set(z.at[0],heightAt(...z.at),z.at[1]); pr.rotation.y=Math.PI/2; g.add(pr);
     stockMesh.push(cardume.slice(0,z.stock).map(([x,y,zz,w,i])=>{const f=mesh(fishG,fishM,false),k=new T.Group(),r=new T.Group();k.position.set(x,y,zz);k.rotation.y=w;r.rotation.x=i;f.rotation.y=-Math.PI/2;f.scale.setScalar(.92);r.add(f);k.add(r);pr.add(k);return k;})); }
   for(const n in m.nodes){ const p=m.nodes[n],hi=m.home.includes(n),r=new T.Mesh(ringG,new T.MeshBasicMaterial({color:0xffffff})); r.rotation.x=-Math.PI/2; r.position.set(p.x,hi?.47:heightAt(p.x,p.z)+.075,p.z); r.scale.setScalar(hi?1.28:1); r.visible=false; r.userData.c=col('#fff'); g.add(r); ringMesh[n]=r; }
@@ -595,7 +722,7 @@ function wave(p,c){ if(calm) return; const r=new T.Mesh(ringG,new T.MeshBasicMat
 let slow=0,last=0,frames=0;
 function frame(now){ requestAnimationFrame(frame); if(document.hidden) return; const dt=now-last;last=now;
   /* qualidade adaptativa: primeiro as camadas de pelo, depois a resolução; o MSAA fica sempre em 4x */
-  if(++frames>60&&dt<200){ slow=slow*.95+dt*.05; if(slow>24){ if(shells.value>8){setShells(Math.max(8,shells.value-4));slow=16;frames=0;} else if(refOn.value&&dpr<=1.5){refOn.value=0;slow=16;frames=0;} else if(dpr>1){dpr=Math.max(1,dpr-.25);slow=16;frames=0;layout();} } }
+  if(++frames>60&&dt<200){ slow=slow*.95+dt*.05; if(slow>24){ if(shells.value>8){setShells(Math.max(8,shells.value-4));slow=16;frames=0;} else if(refOn.value&&dpr<=1.5){refOn.value=0;slow=16;frames=0;} else if(AR.on&&dpr<=1){AR.on=false;slow=16;frames=0;} else if(dpr>1){dpr=Math.max(1,dpr-.25);slow=16;frames=0;layout();} } }
   for(const t of[...tweens]){const k=Math.min(1,(now-t.t0)/t.ms);t.fn(Math.max(0,k));if(k>=1){tweens.delete(t);t.r();}}
   if(Math.abs(yawTo-yaw)>.001){yaw=calm?yawTo:yaw+(yawTo-yaw)*Math.min(1,dt*.006);fit();aim();}
   { let ch=0;const q=calm?1:Math.min(1,dt*.014);for(const k in cam){const d=camTo[k]-cam[k];if(Math.abs(d)>1e-4){cam[k]+=d*q;ch=1;}} if(ch)aim(); }
@@ -605,7 +732,7 @@ function frame(now){ requestAnimationFrame(frame); if(document.hidden) return; c
   const pulse=calm?1.6:1.5+Math.sin(now*.006)*.6; for(const n in ringMesh)if(ringMesh[n].visible)ringMesh[n].material.color.copy(ringMesh[n].userData.c).multiplyScalar(pulse);
   renderHDR(scene,camera); }
 /* ================= JOGO E INTERFACE ================= */
-const CURTO={sombra:'Cobre qualquer um',novelo:'Tira 2 gatos',faisca:'Coloca outro gato',trovao:'Afasta um rival',bigodes:'Entra onde quiser',barao:'Rival perde 1 gato',pantufa:'Tira 1 gato',mimi:'A mais forte'};
+const CURTO={sombra:'Cobres qualquer rival',novelo:'Tiras 2 cartas',faisca:'Colocas mais 1 gato',trovao:'Expulsas 1 rival',bigodes:'Colocas onde quiseres',barao:'Rival perde 1 carta',pantufa:'Tiras 1 carta',mimi:'A mais forte'};
 let S=null,cfg={map:0,mode:'ai',level:0},cats={},sel=-1,pend=null,busy=false,gid=0,sound=true,thumbs={},hideHand=false;
 const svg=(d,c)=>`<svg viewBox="0 0 24 24" class="${c?'got':''}">${d}</svg>`, FISH='<path d="M2 6l5 4c3-4 11-5 15 2-4 7-12 6-15 2l-5 4c1-4 1-8 0-12z"/>', PAW='<ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="5" cy="10" r="2.5"/><circle cx="9.500" cy="5.500" r="2.600"/><circle cx="14.500" cy="5.500" r="2.600"/><circle cx="19" cy="10" r="2.500"/>';
 /* a Sombra não tem número: leva uma pata */
@@ -618,22 +745,25 @@ function placeTags(){ if(!S) return; const m=MAPS[S.map]; for(const n in nodeEl)
 function makeTags(){ $('tags').innerHTML='';for(const k in nodeEl)delete nodeEl[k];zoneEl.length=0;const m=MAPS[S.map];
   m.zones.forEach((z,i)=>{const d=document.createElement('div');d.className='zone';$('tags').append(d);zoneEl.push(d);});
   for(const n in m.nodes){const b=document.createElement('button');b.className='node';b.onclick=()=>tapNode(n);$('tags').append(b);nodeEl[n]=b;} }
-function legal(){ if(busy||!human()||sel<0||S.win!==null) return []; const k=S.p[S.turn].hand[sel]; return pend?hissTargets(S,pend):spots(S,k); }
+/* lugar especial em uso: que casas se podem tocar */
+const naFase=()=>S.fase&&!busy&&human()&&S.win===null, espDe=n=>espAt(S,n)&&ESP[espAt(S,n)];
+function legal(){ if(naFase()) return [...new Set(espActions(S).filter(a=>a.n&&(!pend||a.n===pend)).map(a=>pend?a.to:a.n))]; if(busy||!human()||sel<0||S.win!==null) return []; const k=S.p[S.turn].hand[sel]; return pend?hissTargets(S,pend):spots(S,k); }
 /* com uma carta escolhida, cada gato ao alcance diz o que acontece */
 function verdict(n,on,near){ if(sel<0||pend||!near||!near.has(n)&&!on) return ''; const o=S.cells[n].o; return o===S.turn?(on?'<em class="tr">Cobrir</em>':''):on?'<em class="ok">Cobrir</em>':'<em>Forte demais</em>'; }
 function draw2D(){ const m=MAPS[S.map],near=!busy&&human()&&sel>=0?alcance(S,S.p[S.turn].hand[sel]):null,L=new Set(legal()),mine=S.p[me()],can=!busy&&human()&&S.win===null;
   document.body.style.setProperty('--c',TEAM[human()?me():S.turn].hex);$('hand').style.setProperty('--c',TEAM[me()].hex);
   for(let i=0;i<2;i++){const q=S.p[i],e=$('p'+i);e.classList.toggle('on',S.turn===i&&S.win===null);e.innerHTML=`<div><b>${cfg.mode==='two'?TEAM[i].nome:i===seat()?'Tu':'Rival'}</b><span>${q.hand.length} na mão</span></div><div class="fish" role="img" aria-label="${q.fish} de ${RULES.goal} peixes">${[...Array(RULES.goal)].map((_,j)=>svg(FISH,j<q.fish)).join('')}</div>`;}
-  $('draw').disabled=!can||!canDraw(S);$('end').disabled=!can;$('draw').textContent=`Tirar 2 gatos (${mine.deck.length})`;$('end').textContent=pend?'Não bufar':sel>=0?'Cancelar':'Passar';$('end').hidden=!(pend||sel>=0||can&&S.dash);
-  $('hand').innerHTML=hideHand?'':mine.hand.map((k,i)=>{return cardHTML(k,i,i===sel,!can||spots(S,k).length);}).join('');
-  for(const n in nodeEl){const c=S.cells[n],b=nodeEl[n],on=L.has(n),h=m.home.indexOf(n);b.disabled=!on&&!c;b.style.setProperty('--c',c?TEAM[c.o].hex:'');b.innerHTML=c&&h<0?`<i>${num(c.k)}</i>${c.b?`<b>+${c.b.length}</b>`:''}`+verdict(n,on,near):'';b.setAttribute('aria-label',(c?`${CATS[c.k].nome} do bando ${TEAM[c.o].nome}, ${forca(c.k)}${c.b?`, com ${c.b.length} por baixo`:''}`:h>=0?'Cesto '+TEAM[h].nome:'Lugar vazio')+(on?', podes jogar aqui':''));
+  $('draw').disabled=!can||!canDraw(S);$('end').disabled=!can;$('draw').textContent=`Tirar 2 cartas (${mine.deck.length})`;$('end').textContent=S.fase?(pend?'Outro gato':'Não usar'):pend?'Não expulsar':sel>=0?'Cancelar':'Passar';$('end').hidden=!(pend||sel>=0||can&&(S.dash||S.fase));
+  const volta=naFase()&&MAPS[S.map].esp==='leite'; $('hand').classList.toggle('volta',!!volta);
+  $('hand').innerHTML=hideHand?'':volta?espActions(S).map((a,i)=>cardHTML(a.k,i,false,true)).join(''):mine.hand.map((k,i)=>{return cardHTML(k,i,i===sel,!can||!S.fase&&spots(S,k).length);}).join('');
+  for(const n in nodeEl){const c=S.cells[n],b=nodeEl[n],on=L.has(n),h=m.home.indexOf(n);const es=espDe(n);b.disabled=!on&&!c&&!es;b.style.setProperty('--c',c?TEAM[c.o].hex:'');b.innerHTML=c&&h<0?`<i>${num(c.k)}</i>${c.b?`<b>+${c.b.length}</b>`:''}`+verdict(n,on,near):'';b.setAttribute('aria-label',(c?`${CATS[c.k].nome} do bando ${TEAM[c.o].nome}, ${forca(c.k)}${c.b?`, com ${c.b.length} por baixo`:''}`:h>=0?'Cesto '+TEAM[h].nome:es?`Lugar especial, ${es.nome}`:'Lugar vazio')+(on?', podes jogar aqui':''));
     ringMesh[n].visible=on;ringMesh[n].userData.c=col(pend||c&&c.o!==S.turn||h>=0?'#ff5a3c':c?'#ffd23d':'#6dffb0');}
   m.zones.forEach((z,i)=>{const o=held(S,i),e=zoneEl[i];e.textContent=`${z.nome} ${S.stock[i]}`;e.classList.toggle('held',o!==null);e.style.setProperty('--c',o===null?'#2b1a33':TEAM[o].hex);stockMesh[i].forEach((f,j)=>f.visible=j<S.stock[i]);});
   if(cfg.mode==='net')$('p'+(1-cfg.me)).classList.toggle('off',!net?.on); else for(const i of[0,1])$('p'+i).classList.remove('off'); tip(); placeTags(); }
 let note='';
-function tip(){ let t=note; if(!t){ if(S.win!==null)t='Fim da partida.';else if(cfg.mode==='net'&&(!net||net.fail))t='Sem ligação à sala. Abre o Menu e escolhe Continuar partida.';else if(cfg.mode==='net'&&!net.on)t='A outra pessoa está sem ligação. A partida fica à espera dela.';else if(cfg.mode==='net'&&net.sent)t='A enviar a jogada…';else if(!human())t=cfg.mode==='net'?'É a vez da outra pessoa.':'O computador está a pensar…';else if(pend)t='Quem queres bufar? Toca num rival assinalado.';
+function tip(){ let t=note; if(!t){ if(S.win!==null)t='Fim da partida.';else if(cfg.mode==='net'&&(!net||net.fail))t='Sem ligação à sala. Abre o Menu e escolhe Continuar partida.';else if(cfg.mode==='net'&&!net.on)t='A outra pessoa está sem ligação. A partida fica à espera dela.';else if(cfg.mode==='net'&&net.sent)t='A enviar a jogada…';else if(!human())t=cfg.mode==='net'?'É a vez da outra pessoa.':'O computador está a pensar…';else if(S.fase){const e=MAPS[S.map].esp;t=e==='leite'?'Taça de leite: escolhe a carta do descarte que queres recuperar para a mão.':e==='luar'?'Luar: toca no gato teu que queres recolher para a mão.':pend?'Rajada: para onde vai? Toca num lugar assinalado.':'Rajada: toca no rival que queres empurrar.';}else if(pend)t='Trovão: toca no rival que queres expulsar.';
     else if(sel>=0){const k=S.p[S.turn].hand[sel],c=CATS[k];t=`${c.txt} `+(spots(S,k).length?'Verde: vazio. Vermelho: cobrir um rival. Amarelo: cobrir um gato teu.':'Agora não tem onde entrar.');}
-    else t=S.dash?'Corrida: coloca mais um gato, ou passa.':canDraw(S)?'É a tua vez: tira 2 gatos ou escolhe um para colocar.':S.p[S.turn].deck.length?'Tens a mão cheia: escolhe um gato para colocar.':'O monte acabou: escolhe um gato para colocar.'; }
+    else t=S.dash?'Corrida: coloca mais 1 gato, ou passa.':canDraw(S)?'É a tua vez: tira 2 cartas do monte ou coloca 1 gato.':S.p[S.turn].deck.length?'Tens a mão cheia: coloca 1 gato.':'O monte acabou: coloca 1 gato.'; }
   $('tip').textContent=t; }
 function addCat(n,k,o,b){ const p=MAPS[S.map].nodes[n],home=MAPS[S.map].home.includes(n),c=makeCat(k,home?undefined:o,b);c.position.set(p.x,home?.3:heightAt(p.x,p.z)+.04,p.z);c.rotation.y=yaw;scene.add(c);cats[n]=c;return c; }
 function clearCats(){ for(const n in cats){freeCat(cats[n]);scene.remove(cats[n]);}cats={}; }
@@ -653,21 +783,26 @@ async function launch(i,n){ const b=$('hand').querySelector(`[data-i="${i}"]`); 
   try{ await d.animate([{transform:f(0,1,0,0),opacity:1},{transform:f(.35,1.12,-24,10,60),opacity:1,offset:.4},{transform:f(.9,.45,200,48,18),opacity:1,offset:.85},{transform:f(1,.22,340,70),opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.4,1)'}).finished; }catch{} d.remove(); burst(at(n),'#ffe9a8',20,.8); }
 async function play(ev){ let shown=null; for(const e of ev){ const solo=cfg.mode!=='two',his=e.p!==seat(),who=solo?(his?foeIs():'Tu'):TEAM[e.p]?.nome;
   if(e.by&&shown!==e.by&&S.cells[e.by]){shown=e.by;const k=S.cells[e.by].k;pop(k==='barao'&&solo&&S.cells[e.by].o!==seat()?'Perdes 1 gato':CURTO[k],e.by,TEAM[S.cells[e.by].o].hex);wave(at(e.by),TEAM[S.cells[e.by].o].hex);await wait(260);}
-  if(e.e==='cover'){ const c=cats[e.n];delete cats[e.n];beep(330,210);burst(at(e.n),'#fff0d0',26);if(c){c.userData.body.visible=true;await tween(190,t=>c.userData.body.scale.set(c.userData.s*(1+t*.25),c.userData.s*(1-t*.9),c.userData.s*(1+t*.25)));freeCat(c);scene.remove(c);} }
+  if(e.e==='esp'){ const x=ESP[MAPS[S.map].esp];note=`${x.nome}: ${x.curto.toLowerCase()}.`;tip();pop(x.nome+'!',e.n,'#a8740a');beep(520,780,1040);wave(at(e.n),'#ffd23d');await wait(420); }
+  else if(e.e==='volta'){ beep(620,820);note=`${CATS[e.k].nome} voltou do descarte para ${solo?(his?'a mão do rival':'a tua mão'):'a mão do bando '+TEAM[e.p].nome}.`;tip();await flight(e.k,e.p,e.n);await wait(250);}
+  else if(e.e==='chama'){ beep(820,620);note=`${CATS[e.k].nome} voltou para ${solo?(his?'a mão do rival':'a tua mão'):'a mão do bando '+TEAM[e.p].nome}.`;tip();const c=cats[e.n];if(c){delete cats[e.n];const y=c.position.y;await tween(420,t=>{c.position.y=y+2.2*t*t;c.scale.setScalar(1-t*.9);});freeCat(c);scene.remove(c);}await flight(e.k,e.p,e.n);const b=S.cells[e.n];if(b)addCat(e.n,b.k,b.o,b.b);}
+  else if(e.e==='empurra'){ const f=e.from||e.f,c=cats[f];note=`A rajada empurrou ${CATS[e.k].nome}.`;tip();beep(300,240,200);if(c){delete cats[f];const A=c.position.clone(),q=MAPS[S.map].nodes[e.n],B=new T.Vector3(q.x,heightAt(q.x,q.z)+.04,q.z);await tween(560,t=>{c.position.lerpVectors(A,B,ease(t));c.position.y+=Math.sin(t*Math.PI)*.9;c.rotation.z=Math.sin(t*Math.PI*2)*.35;});freeCat(c);scene.remove(c);}
+    addCat(e.n,e.k,e.p,S.cells[e.n]?.b);burst(at(e.n),'#dff6ff',20,.9);const b=S.cells[f];if(b){addCat(f,b.k,b.o,b.b);note=`Por baixo estava ${CATS[b.k].nome} do bando ${TEAM[b.o].nome}.`;tip();await wait(450);}}
+  else if(e.e==='cover'){ const c=cats[e.n];delete cats[e.n];beep(330,210);burst(at(e.n),'#fff0d0',26);if(c){c.userData.body.visible=true;await tween(190,t=>c.userData.body.scale.set(c.userData.s*(1+t*.25),c.userData.s*(1-t*.9),c.userData.s*(1+t*.25)));freeCat(c);scene.remove(c);} }
   else if(e.e==='place'){ const c=addCat(e.n,e.k,e.p,S.cells[e.n]?.b),u=c.userData,y=c.position.y;u.busy=true;beep(420,560);
     await tween(340,t=>{c.position.y=y+3*(1-t)*(1-t)*(1+t);c.scale.setScalar(.6+.4*ease(t));});burst(at(e.n),TEAM[e.p].hex,16,.9);
     tween(300,t=>{const q=Math.sin(t*Math.PI)*.22*(1-t*.4);u.body.scale.set(u.s*(1+q),u.s*(1-q),u.s*(1+q));}).then(()=>u.busy=false); }
-  else if(e.e==='hiss'){ note=`Trovão bufou e ${CATS[e.k].nome} foi-se embora.`;tip();pop('Bufar!',e.from,'#2b1a33');beep(180,150);wave(at(e.from),'#ffd23d');await wait(300);await fly(e.n);const c=S.cells[e.n];if(c){addCat(e.n,c.k,c.o,c.b);note=`Por baixo estava ${CATS[c.k].nome} do bando ${TEAM[c.o].nome}.`;tip();await wait(500);}}
-  else if(e.e==='draw'){ beep(620);const mine=sees(e.p);note=mine&&e.k?`Tiraste ${CATS[e.k].nome}.`:`${who} tirou um gato.`;tip();await flight(e.k,e.p,e.by);}
-  else if(e.e==='discard'){ beep(260,190);note=`Barão intimidou: ${CATS[e.k].nome} fugiu ${solo?(his?'da mão do rival':'da tua mão'):'da mão do bando '+TEAM[e.p].nome}.`;tip();await flight(e.k,e.p,e.by,true);await wait(500);}
-  else if(e.e==='dash'){note='Corrida: pode entrar mais um gato.';tip();beep(700,880);await wait(320);}
+  else if(e.e==='hiss'){ note=`Trovão bufou: ${CATS[e.k].nome} foi para o descarte.`;tip();pop('Bufar!',e.from,'#2b1a33');beep(180,150);wave(at(e.from),'#ffd23d');await wait(300);await fly(e.n);const c=S.cells[e.n];if(c){addCat(e.n,c.k,c.o,c.b);note=`Por baixo estava ${CATS[c.k].nome} do bando ${TEAM[c.o].nome}.`;tip();await wait(500);}}
+  else if(e.e==='draw'){ beep(620);const mine=sees(e.p);note=mine&&e.k?`Tiraste ${CATS[e.k].nome}.`:`${who} tirou 1 carta.`;tip();await flight(e.k,e.p,e.by||e.from);}
+  else if(e.e==='discard'){ beep(260,190);note=`Barão intimidou: ${CATS[e.k].nome} saiu ${solo?(his?'da mão do rival':'da tua mão'):'da mão do bando '+TEAM[e.p].nome}.`;tip();await flight(e.k,e.p,e.by,true);await wait(500);}
+  else if(e.e==='dash'){note='Corrida: podes colocar mais 1 gato.';tip();beep(700,880);await wait(320);}
   else if(e.e==='fish'){ beep(780,980);const z=MAPS[S.map].zones[e.z],f=mesh(fishG,fishM),y=heightAt(...z.at)+.3;scene.add(f);const nf=e.v||1;stockMesh[e.z].filter(m=>m.visible).slice(-nf).forEach(m=>m.visible=false);if(e.v)pop(`${z.nome} conquistada! +${e.v}`,z.n[0],TEAM[e.p].hex);note=`${z.nome}: +${nf} ${nf>1?'peixes':'peixe'} para ${solo?(his?foeIs().toLowerCase():'ti'):TEAM[e.p].nome}.`;tip();
     await tween(680,t=>{f.position.set(z.at[0],y+1.7*ease(t),z.at[1]);f.rotation.set(0,yaw+t*6.3,0);f.scale.setScalar(2.3*(t<.8?1:(1-t)*5));});burst(new T.Vector3(z.at[0],y+1.4,z.at[1]),'#8fe0ff',14,.4);scene.remove(f);await wait(120);}
   } }
 const engineSrc=$('engine').textContent; let worker=null;
 try{ worker=new Worker(URL.createObjectURL(new Blob([engineSrc+';onmessage=e=>postMessage(think(e.data[0],e.data[1]))'],{type:'text/javascript'}))); worker.onerror=()=>{worker=null;}; }catch{}
 const ask=()=>new Promise(r=>{ if(!worker) return r(think(S,cfg.level)); const w=worker,t=setTimeout(()=>{worker=null;r(think(S,cfg.level));},5000); w.onmessage=e=>{clearTimeout(t);r(e.data);}; w.postMessage([S,cfg.level]); });
-const save=()=>{ try{ S&&S.win===null?localStorage.setItem('reino-sofa-3',JSON.stringify({S,cfg})):localStorage.removeItem('reino-sofa-3'); }catch{} };
+const save=()=>{ try{ S&&S.win===null?localStorage.setItem('reino-sofa-4',JSON.stringify({S,cfg})):localStorage.removeItem('reino-sofa-4'); }catch{} };
 async function doAct(a,remote){ if(cfg.mode==='net'&&!remote&&(busy||!human())) return; const g=gid,who=S.turn,cast=human()&&a.t==='play'?launch(a.i,a.to):null; busy=true;sel=-1;pend=null;note='';
   if(cfg.mode==='net'&&cfg.me){ net&&(net.sent=true); lock(); if(net)guestSend({act:{id:rid(6),m:cfg.m,seq:cfg.seq,a}}); return tip(); }
   const ev=act(S,a); if(cfg.mode==='net')cfg.seq++; save(); if(cfg.mode==='net'&&net){net.ev=ev.filter(e=>NEED[e.e]).map(e=>e.e==='draw'&&!e.p?{...e,k:undefined}:e);publish();}
@@ -678,19 +813,20 @@ async function settle(ev,who){ const g=gid; lock(); if(cfg.mode==='two'&&S.turn!
   await play(ev); if(g!==gid) return;
   if(S.win!==null){ busy=false; draw2D(); return finish(); }
   if(cfg.mode==='two'&&S.turn!==who){ draw2D(); note=''; await handOver(); if(g!==gid) return; }
-  busy=false; draw2D(); note=''; if(cfg.mode==='ai'&&!human()) ai(); if(cfg.mode==='net'&&!cfg.me) tryGuest(); }
+  busy=false; if(S.fase&&human())note=''; draw2D(); note=''; if(cfg.mode==='ai'&&!human()) ai(); if(cfg.mode==='net'&&!cfg.me) tryGuest(); }
 async function ai(){ const g=gid; busy=true; tip(); const [a]=await Promise.all([ask(),wait(650)]); if(g!==gid) return; await doAct(a); }
 function handOver(){ resetCam(); view=S.turn; yawTo=goalYaw(); $('passT').textContent='Vez do bando '+TEAM[S.turn].nome; $('pass').showModal(); return new Promise(r=>{ $('passOk').onclick=()=>{hideHand=false;$('pass').close();r();}; }); }
-function tapNode(n){ if(!legal().includes(n)){ const c=S.cells[n]; if(c){note=sel>=0&&c.o!==S.turn?(alcance(S,S.p[S.turn].hand[sel]).has(n)?`${CATS[c.k].nome} tem força ${defence(S,n)}. ${defence(S,n)<7?`Precisas de um gato com ${defence(S,n)+1} ou mais, ou da Sombra.`:'Só a Sombra a cobre.'}`:`${CATS[c.k].nome} está fora do teu alcance. Faz um caminho de gatos até lá.`):`${CATS[c.k].nome}, ${forca(c.k)}. ${CATS[c.k].txt}`+(c.b?` Por baixo: ${[...c.b].reverse().map(x=>`${CATS[x.k].nome} (${TEAM[x.o].nome})`).join(', ')}.`:'');tip();note='';} return; }
+function tapNode(n){ if(!legal().includes(n)){ const c=S.cells[n],es=espDe(n); if(!c&&es){note=`${es.nome}. ${es.txt}`;tip();note='';return;} if(c){note=sel>=0&&c.o!==S.turn?(alcance(S,S.p[S.turn].hand[sel]).has(n)?`${CATS[c.k].nome} tem força ${defence(S,n)}. ${defence(S,n)<7?`Precisas de um gato com ${defence(S,n)+1} ou mais, ou da Sombra.`:'Só a Sombra a cobre.'}`:`${CATS[c.k].nome} está fora do teu alcance. Faz um caminho de gatos até lá.`):`${CATS[c.k].nome}, ${forca(c.k)}. ${CATS[c.k].txt}`+(c.b?` Por baixo: ${[...c.b].reverse().map(x=>`${CATS[x.k].nome} (${TEAM[x.o].nome})`).join(', ')}.`:'')+(es?` Está no lugar especial ${es.nome}.`:'');tip();note='';} return; }
+  if(S.fase){ if(MAPS[S.map].esp==='vento'){ if(!pend){pend=n;return draw2D();} return doAct({t:'esp',n:pend,to:n}); } return doAct({t:'esp',n}); }
   if(pend) return doAct({t:'play',i:sel,to:pend,target:n});
-  const k=S.p[S.turn].hand[sel]; if(k==='trovao'&&n!==MAPS[S.map].home[1-S.turn]&&hissTargets(S,n).length){pend=n;return draw2D();}
+  const k=S.p[S.turn].hand[sel]; if(bufa(S,k,n)&&hissTargets(S,n).length){pend=n;return draw2D();}
   doAct({t:'play',i:sel,to:n}); }
-$('hand').onclick=e=>{const b=e.target.closest('.card');if(!b||busy||!human())return;const i=+b.dataset.i;sel=sel===i?-1:i;pend=null;const x=$('hand').scrollLeft;draw2D();$('hand').scrollLeft=x;$('hand').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});};
+$('hand').onclick=e=>{const b=e.target.closest('.card');if(!b||busy||!human())return;const i=+b.dataset.i;if(S.fase){const a=espActions(S)[i];return a?.k?doAct({t:'esp',k:a.k}):undefined;}sel=sel===i?-1:i;pend=null;const x=$('hand').scrollLeft;draw2D();$('hand').scrollLeft=x;$('hand').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});};
 $('draw').onclick=()=>!busy&&doAct({t:'draw'});
-$('end').onclick=()=>{ if(busy) return; if(pend) return doAct({t:'play',i:sel,to:pend}); if(sel>=0){sel=-1;return draw2D();} doAct({t:'end'}); };
+$('end').onclick=()=>{ if(busy) return; if(S.fase){ if(pend){pend=null;return draw2D();} return doAct({t:'end'}); } if(pend) return doAct({t:'play',i:sel,to:pend}); if(sel>=0){sel=-1;return draw2D();} doAct({t:'end'}); };
 $('cam').onclick=e=>{const k=e.target.closest('button')?.dataset.c;if(!k)return;k==='in'?zoomBy(1.3):k==='out'?zoomBy(1/1.3):k==='home'?resetCam():(camTo.yaw+=k==='l'?-Math.PI/6:Math.PI/6,limit());};
 addEventListener('keydown',e=>{ if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey) return; const k={'+':'in','=':'in','-':'out','0':'home',q:'l',e:'r'}[e.key.toLowerCase()]; if(k)$('cam').querySelector(`[data-c="${k}"]`).click(); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&sel>=0&&!document.querySelector('dialog[open]')){sel=-1;pend=null;draw2D();} });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&(sel>=0||pend)&&!document.querySelector('dialog[open]')){sel=-1;pend=null;draw2D();} });
 
 function enter(state,c){ gid++; cfg=c; S=state; sel=-1;pend=null;busy=false;note='';hideHand=false; tweens.clear(); resetCam(true); clearCats(); buildHouse(S.map); makeTags(); for(const n in S.cells)addCat(n,S.cells[n].k,S.cells[n].o,S.cells[n].b);
   view=cfg.mode==='two'?S.turn:seat(); for(const d of document.querySelectorAll('dialog[open]'))d.close(); draw2D(); layout(); }
@@ -703,12 +839,12 @@ async function finish(){ const w=S.win,why={cesto:'Um gato instalou-se no cesto 
   await wait(1300); if(g===gid) $('over').showModal(); }
 
 const read=()=>{const f=new FormData($('setup'));return {map:+f.get('map'),mode:f.get('mode'),level:+(f.get('level')||0)};};
-function menu(){ let has=false;try{has=!!localStorage.getItem('reino-sofa-3');}catch{} $('resume').hidden=!(has||S&&S.win===null&&started); $('menu').showModal(); }
+function menu(){ let has=false;try{has=!!localStorage.getItem('reino-sofa-4');}catch{} $('resume').hidden=!(has||S&&S.win===null&&started); $('menu').showModal(); }
 let started=false;
 const syncLvl=()=>{$('lvl').style.display=$('o0').checked?'':'none';$('online').hidden=!$('o2').checked;$('start').textContent=$('o2').checked?'Criar sala':'Começar';};
 $('setup').onchange=e=>{ syncLvl(); if(e.target.name==='map'&&!started){S=newGame(+e.target.value);demo();} };
 $('setup').onsubmit=e=>{e.preventDefault();const c=read();if(c.mode==='net')return netCreate(c.map);started=true;go(newGame(c.map,Math.random()<.5?0:1),c);};
-$('resume').onclick=()=>{ if(started&&S.win===null){ if(cfg.mode==='net'&&(!net||net.fail)) return netResume({S,cfg}); return $('menu').close(); } try{const d=JSON.parse(localStorage.getItem('reino-sofa-3'));if(d.cfg.mode==='net')return netResume(d);started=true;go(d.S,d.cfg);}catch{$('resume').hidden=true;} };
+$('resume').onclick=()=>{ if(started&&S.win===null){ if(cfg.mode==='net'&&(!net||net.fail)) return netResume({S,cfg}); return $('menu').close(); } try{const d=JSON.parse(localStorage.getItem('reino-sofa-4'));if(d.cfg.mode==='net')return netResume(d);started=true;go(d.S,d.cfg);}catch{$('resume').hidden=true;} };
 $('menuBtn').onclick=menu; $('help').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0;}; $('rulesOk').onclick=()=>$('rules').close();
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Som ligado':'Som desligado';$('snd').setAttribute('aria-pressed',sound);};
 $('again').onclick=()=>cfg.mode==='net'?rematch():go(newGame(cfg.map,1-S.first),cfg); $('overMenu').onclick=()=>{$('over').close();menu();};
@@ -720,6 +856,7 @@ const ICON={novelo:'<rect x="3" y="7" width="10" height="14" rx="2"/><path d="M1
 /* cada carta tem duas camadas vindas do Blender: o cenário (f_) e o gato recortado (c_); m_ é a miniatura */
 const layers={}; for(const k in CATS){ layers[k]=[`${DADOS}f_${k}.webp`,`${DADOS}c_${k}.webp`]; thumbs[k]=`${DADOS}m_${k}.webp`; }
 $('cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<div><img alt="" loading="lazy" src="${thumbs[k]}"><span><b>${c.nome}: ${c.poder}</b><br>${c.txt} ${c.f?`Força ${c.f}.`:''}</span></div>`).join('');
+$('esps').innerHTML=MAPS.map(m=>`<li><b>${m.nome}, ${ESP[m.esp].nome}:</b> ${ESP[m.esp].txt}</li>`).join('');
 /* efeito ambiente de cada poder: [forma, movimento, cores] */
 const FX={novelo:['ring','float','#ffd0e2','#ff7aa8'],bigodes:['line','wind','#ffffff','#cfeaff'],trovao:['bolt','flash','#fff3a0','#ffd62e'],pantufa:['dot','rise','#ffd27a','#ff8a3a'],faisca:['line','wind','#fff2a0','#ffb020'],soneca:['star','twinkle','#fff6c8','#c9d4ff'],barao:['star','twinkle','#ffe08a','#f3c14b'],sombra:['puff','rise','#b07aff','#5c2aa6'],mimi:['ring','rise','#d8fbff','#7ff0ff']};
 const cardHTML=(k,i,on,ok)=>{const c=CATS[k],[f,m,a,b]=FX[k];return `<button class="card ${on?'sel':''} ${ok?'':'no'}" style="--k:${KIND[k][0]};--d:${KIND[k][1]};--a:${a};--b:${b}" data-i="${i}" aria-label="${c.nome}, ${forca(k)}. ${c.txt}"><span class="in"><span class="edge"></span><span class="pic"><span class="art"><img alt="" src="${layers[k][0]}"><span class="foil"></span></span><span class="fx ${f} ${m}">${[0,1,2,3,4,5].map(n=>`<i style="--i:${n}"></i>`).join('')}</span><span class="cat"><img alt="" src="${layers[k][1]}"></span></span><span class="t"><b>${c.nome}</b><small class="s">${CURTO[k]}</small><small class="l">${c.txt}</small></span><span class="f">${num(k)}</span><span class="ic"><svg viewBox="0 0 24 24">${ICON[k]}</svg></span><span class="glare"></span></span></button>`;};
@@ -737,14 +874,14 @@ let net=null;
 async function channel(code){
   if(!inClaude) return location.hostname==='localhost'&&!location.search.includes('rede')?localRoom(code):relayRoom(code);
   const room=await Promise.race([window.claude.use('room'),new Promise(r=>setTimeout(()=>r(null),25000))]); if(!room) throw {code:'fora'};
-  try{ return await room.join('jogo3-'+code); }
+  try{ return await room.join('jogo4-'+code); }
   catch(e){ if(e?.code!=='not_permitted') throw e; return {presence:p=>room.presence(p),onPeers:(f,x)=>room.onPeers(f,x),leave:()=>room.presence({jogo:null})}; } }
 /* fora do Claude: retransmissão pelo Supabase Realtime. Nada fica gravado; cada lado repete o seu estado de 4 em 4 s, o que também recupera mensagens perdidas.
    A chave é a pública, feita para estar na página. */
 const RT={host:'orujoqxmhikvoqvlzmkq.supabase.co',key:'sb_publishable_-YNo9_ADffDDsFeRCkIEQg_RjMFpmRM'};
 const wake=()=>fetch(`https://${RT.host}/rest/v1/rpc/acordar`,{method:'POST',headers:{apikey:RT.key,'content-type':'application/json'},body:'{}'}).catch(()=>{});
 if(!inClaude&&location.hostname!=='localhost') wake();
-function relayRoom(code){ return new Promise((ok,no)=>{ const id=rid(10),topic='realtime:sofa3-'+code,P=new Map(),H=new Set(); let ws,ref=0,mine={},up=false,dead=false,tries=0,again=0,beat=0;
+function relayRoom(code){ return new Promise((ok,no)=>{ const id=rid(10),topic='realtime:sofa4-'+code,P=new Map(),H=new Set(); let ws,ref=0,mine={},up=false,dead=false,tries=0,again=0,beat=0;
   const tell=()=>H.forEach(h=>h({peers:[{peer:id,sameTab:true,presence:mine},...[...P].map(([peer,q])=>({peer,sameTab:false,presence:q.p}))]}));
   const raw=(t,event,payload)=>{ if(ws?.readyState===1) ws.send(JSON.stringify({topic:t,event,payload,ref:String(++ref),join_ref:'1'})); };
   const say=x=>up&&raw(topic,'broadcast',{type:'broadcast',event:'s',payload:{id,...x}});
@@ -761,22 +898,22 @@ function relayRoom(code){ return new Promise((ok,no)=>{ const id=rid(10),topic='
   addEventListener('pagehide',()=>say({bye:1})); addEventListener('online',()=>{if(!up&&!dead){clearTimeout(again);open();}}); document.addEventListener('visibilitychange',()=>{ if(document.hidden||dead) return; if(ws?.readyState===1) say({hi:1,p:mine}); else {clearTimeout(again);open();} });
   open(); }); }
 /* em localhost, dois separadores do mesmo browser fazem de sala, só para testes */
-function localRoom(code){ const bc=new BroadcastChannel('sofa-'+code),id=rid(8),P=new Map([[id,{peer:id,sameTab:true,presence:{}}]]),H=new Set(),tell=()=>H.forEach(h=>h({peers:[...P.values()]})),say=x=>{try{bc.postMessage({id,...x});}catch{}};
+function localRoom(code){ const bc=new BroadcastChannel('sofa4-'+code),id=rid(8),P=new Map([[id,{peer:id,sameTab:true,presence:{}}]]),H=new Set(),tell=()=>H.forEach(h=>h({peers:[...P.values()]})),say=x=>{try{bc.postMessage({id,...x});}catch{}};
   bc.onmessage=({data:d})=>{ if(d.bye)P.delete(d.id); else P.set(d.id,{peer:d.id,sameTab:false,presence:d.p}); if(d.hi)say({p:P.get(id).presence}); tell(); }; say({hi:1,p:{}}); addEventListener('pagehide',()=>say({bye:1}));
   return {presence:async q=>{const p={...P.get(id).presence,...q};P.set(id,{peer:id,sameTab:true,presence:p});say({p});tell();},onPeers:h=>{H.add(h);queueMicrotask(tell);return()=>H.delete(h);},leave:async()=>{say({bye:1});bc.close();}}; }
 
 /* ---- o que chega de fora é sempre verificado antes de entrar no jogo ---- */
 const isCat=k=>typeof k==='string'&&Object.hasOwn(CATS,k), int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b, blank=n=>Array(int(n,0,60)?n:0).fill('?');
-function pack(s){ const {map,turn,first,round,dash,cells,stock,win,why}=s; return {map,turn,first,round,dash,cells,stock,win,why,p:s.p.map((q,i)=>({hand:i?q.hand:q.hand.length,deck:q.deck.length,out:q.out,fish:q.fish}))}; }
+function pack(s){ const {map,turn,first,round,dash,fase,fila,cells,stock,win,why}=s; return {map,turn,first,round,dash,fase,fila,cells,stock,win,why,p:s.p.map((q,i)=>({hand:i?q.hand:q.hand.length,deck:q.deck.length,out:q.out,fish:q.fish}))}; }
 function unpack(v){ if(!v||!int(v.map,0,MAPS.length-1)||!int(v.turn,0,1)||!int(v.first,0,1)||!int(v.round,1,999)||!Array.isArray(v.p)||v.p.length!==2||!Array.isArray(v.stock)) return null; const m=MAPS[v.map],cells={};
   for(const n in m.nodes){const c=v.cells?.[n];if(c&&isCat(c.k)&&int(c.o,0,1)){const b=Array.isArray(c.b)?c.b.filter(x=>x&&isCat(x.k)&&int(x.o,0,1)).slice(0,48).map(x=>({o:x.o,k:x.k})):[];cells[n]=b.length?{o:c.o,k:c.k,b}:{o:c.o,k:c.k};}}
-  return {map:v.map,turn:v.turn,first:v.first,v:3,round:v.round,dash:!!v.dash,cells,stock:m.zones.map((z,i)=>int(v.stock[i],0,99)?v.stock[i]:0),win:int(v.win,0,1)?v.win:null,why:['cesto','peixe','fim'].includes(v.why)?v.why:'',
+  return {map:v.map,turn:v.turn,first:v.first,v:4,round:v.round,dash:!!v.dash,fase:m.espN.includes(v.fase)?v.fase:null,fila:Array.isArray(v.fila)?v.fila.filter(n=>m.espN.includes(n)).slice(0,8):[],cells,stock:m.zones.map((z,i)=>int(v.stock[i],0,99)?v.stock[i]:0),win:int(v.win,0,1)?v.win:null,why:['cesto','peixe','fim'].includes(v.why)?v.why:'',
     p:v.p.map((q,i)=>({hand:i?(Array.isArray(q?.hand)?q.hand.filter(isCat).slice(0,12):[]):blank(q?.hand),deck:blank(q?.deck),out:Array.isArray(q?.out)?q.out.filter(isCat).slice(0,60):[],fish:int(q?.fish,0,99)?q.fish:0}))}; }
-const NEED={draw:'p',discard:'pk',dash:'p',cover:'nk',place:'npk',hiss:'nfk',fish:'pz'};
+const NEED={draw:'p',discard:'pk',dash:'p',cover:'nk',place:'npk',hiss:'nfk',fish:'pz',esp:'pn',volta:'pkn',chama:'pknf',empurra:'pknf'};
 function cleanEv(l,map){ if(!Array.isArray(l)) return null; const m=MAPS[map],node=n=>typeof n==='string'&&Object.hasOwn(m.nodes,n)?n:undefined;
   return l.slice(0,40).map(e=>({e:e?.e,p:int(e?.p,0,1)?e.p:undefined,k:isCat(e?.k)?e.k:undefined,n:node(e?.n),by:node(e?.by),f:node(e?.from),from:node(e?.from),z:int(e?.z,0,m.zones.length-1)?e.z:undefined,v:int(e?.v,1,99)?e.v:undefined})).filter(e=>Object.hasOwn(NEED,e.e)&&[...NEED[e.e]].every(q=>e[q]!==undefined)); }
-function cleanAct(s,a){ if(a?.t==='draw') return canDraw(s)?{t:'draw'}:null; if(a?.t==='end') return s.dash?{t:'end'}:null; if(a?.t!=='play'||!int(a.i,0,20)) return null;
-  const k=s.p[s.turn].hand[a.i]; if(!k||!spots(s,k).includes(a.to)) return null; if(a.target===undefined) return {t:'play',i:a.i,to:a.to}; return k==='trovao'&&hissTargets(s,a.to).includes(a.target)?{t:'play',i:a.i,to:a.to,target:a.target}:null; }
+function cleanAct(s,a){ if(a?.t==='draw') return canDraw(s)?{t:'draw'}:null; if(a?.t==='end') return s.dash||s.fase?{t:'end'}:null; if(s.fase) return a?.t==='esp'&&espActions(s).find(x=>x.k===a.k&&x.n===a.n&&x.to===a.to)||null; if(a?.t!=='play'||!int(a.i,0,20)) return null;
+  const k=s.p[s.turn].hand[a.i]; if(!k||!spots(s,k).includes(a.to)) return null; if(a.target===undefined) return {t:'play',i:a.i,to:a.to}; return bufa(s,k,a.to)&&hissTargets(s,a.to).includes(a.target)?{t:'play',i:a.i,to:a.to,target:a.target}:null; }
 
 /* ---- sala ---- */
 function send(o){ if(!net) return; net.out={r:net.code,...o}; net.room?.presence({jogo:net.out}).catch?.(()=>{}); }
@@ -817,7 +954,7 @@ function netResume(d){ const c=d.cfg; started=true; netLeave(); go(d.S,c); netOp
 const keep=(s,k,v)=>{ try{ if(v===undefined) return JSON.parse(s().getItem(k)); v===null?s().removeItem(k):s().setItem(k,JSON.stringify(v)); }catch{} return null; }, LS=()=>localStorage, SS=()=>sessionStorage;
 const netCreate=(map,code=rid(5))=>{ keep(SS,'sofa-espera',{code,map}); return netOpen({host:true,code,map}); };
 function netBoot(code){ const w=keep(SS,'sofa-espera'); if(w&&/^[a-z0-9]{5}$/.test(w.code)&&int(w.map,0,MAPS.length-1)&&(!code||code===w.code)){ $('o2').checked=true;syncLvl();netCreate(w.map,w.code);return; }
-  if(!code) return; const d=keep(LS,'reino-sofa-3'); if(d?.S?.v===3&&d.cfg?.mode==='net'&&d.cfg.code===code) return netResume(d); $('o2').checked=true;syncLvl();$('code').value=code.toUpperCase();netJoin(code); }
+  if(!code) return; const d=keep(LS,'reino-sofa-4'); if(d?.S?.v===4&&d.cfg?.mode==='net'&&d.cfg.code===code) return netResume(d); $('o2').checked=true;syncLvl();$('code').value=code.toUpperCase();netJoin(code); }
 function netJoin(t){ const code=(String(t).toLowerCase().match(/sala-([a-z0-9]{5})/)?.[1]||String(t).toLowerCase().replace(/[^a-z0-9]/g,'')); if(code.length!==5){$('code').focus();$('codeE').textContent='O código tem 5 letras ou números.';return;} $('codeE').textContent=''; let g=keep(LS,'sofa-lugar'); if(g?.code!==code||!/^[a-z0-9]{12}$/.test(g.cid)){g={code,cid:rid(12)};keep(LS,'sofa-lugar',g);} netOpen({host:false,code,cid:g.cid}); }
 $('waitX').onclick=()=>{ if(!(cfg.mode==='net'&&started)){keep(SS,'sofa-espera',null);netLeave();} $('wait').close(); if(!$('menu').open&&!started)menu(); }; $('wait').oncancel=e=>{e.preventDefault();$('waitX').click();};
 $('waitL').onclick=async()=>{ const u=`${PAGE}#sala-${net?.code}`; if(canShare){try{await navigator.share({title:'Reino do Sofá',text:'Anda jogar comigo ao Reino do Sofá!',url:u});return;}catch(e){if(e?.name==='AbortError')return;}} try{await navigator.clipboard.writeText(u);$('waitL').textContent='Link copiado';}catch{$('waitP').textContent=u;} };
@@ -867,7 +1004,7 @@ function demo(){ const m=S.map; S=newGame(m); const L=[['a','barao',0],['b','nov
 dpr=Math.min(devicePixelRatio||1,2); aCarregar(true); try{ const [l]=await Promise.all([imagem('cor.png',0,false),trazGatos()]); outM.uniforms.lut.value=l; }catch(e){ $('tip').textContent='Não consegui carregar os gatos. Verifica a ligação e recarrega.'; throw e; } S=newGame(0); syncLvl();
 new ResizeObserver(()=>S&&layout()).observe($('stage')); addEventListener('resize',()=>S&&layout());
 const hot=window.claude?.hot; hot?.snapshot?.(()=>started&&S&&S.win===null?{S,cfg}:{});
-const boot=d=>{ if(d&&d.S&&d.S.v===3){if(d.cfg.mode==='net')netResume(d);else{started=true;go(d.S,d.cfg);}} else {demo();const h=location.hash.match(/^#sala-([a-z0-9]{5})$/i);netBoot(h?.[1].toLowerCase());} requestAnimationFrame(frame); };
+const boot=d=>{ if(d&&d.S&&d.S.v===4){if(d.cfg.mode==='net')netResume(d);else{started=true;go(d.S,d.cfg);}} else {demo();const h=location.hash.match(/^#sala-([a-z0-9]{5})$/i);netBoot(h?.[1].toLowerCase());try{if(!h&&Date.now()-sessionStorage.getItem('sofa-gl')<3e4&&JSON.parse(localStorage.getItem('reino-sofa-4')).cfg.mode!=='net')$('resume').click();}catch{}} requestAnimationFrame(frame); };
 hot?.ready?hot.ready(boot):boot(hot?.data);
 if(location.hash==='#debug') window.__g={get S(){return S;},get cfg(){return cfg;},get net(){return net;},renderer,hdr,think,get dpr(){return dpr;},shells,setShells,cam,camTo,refOn,refl,scene,PECA,ESCALA,tinta,sombra,contra,outM,sides,get house(){return house;},aim,draw:()=>renderHDR(scene,camera),act:doAct,set busy(v){busy=v;},get busy(){return busy;}};
 
