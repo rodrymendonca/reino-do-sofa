@@ -249,12 +249,12 @@ function makeMap(id, nome, desc, half, centre, edges, zones, esp, espN){
   return {id,nome,desc,nodes,adj,zones:zs,home:['H','H_'],esp,espN:[...new Set(espN.flatMap(n=>[n,mir(n)]))]};
 }
 const MAPS = [
-  makeMap('sala','Sala de estar','Sofá de um lado, estante do outro. Bom para começar.',
+  makeMap('sala','Sala de estar','Bom para começar: sofá de um lado, estante do outro e o Guizo ao centro.',
     {H:[0,4.5],a:[-2.03,3.4],b:[0,3.0],c:[2.03,3.4],d:[-2.7,1.6],e:[-.95,1.5],f:[.95,1.5],g:[2.7,1.6],w:[-2.7,0]},
     {m:[0,0]},
     'H-a H-b H-c a-d a-e b-e b-f c-f c-g d-w g-w_ e-m f-m d-e f-g',
     [{nome:'Tapete',tipo:'rug',n:['b','e','f'],stock:3,at:[0,2]},
-     {nome:'Sofá',nome2:'Estante',tipo:'sofa',tipo2:'shelf',n:['d','w','g_'],stock:4,at:[-2.7,.8]}], 'guizo',['w']),
+     {nome:'Sofá',nome2:'Estante',tipo:'sofa',tipo2:'shelf',n:['d','w','g_'],stock:4,at:[-2.7,.8]}], 'guizo',['m']),
   makeMap('cozinha','Cozinha à noite','Uma ilha ao meio e corredores apertados.',
     {H:[0,4.5],a:[-1.5,3.6],b:[1.5,3.6],c:[-2.7,2.1],d:[0,2.4],e:[2.7,2.1],f:[-1.35,1.0],g:[1.35,1.0],w:[-2.8,.2]},
     {},
@@ -269,13 +269,13 @@ const MAPS = [
     [{nome:'Horta',tipo:'plant',n:['c','n','d'],stock:3,at:[-.95,1.08]},
      {nome:'Toalha',tipo:'sofa',n:['a','b'],stock:2,at:[0,3.2]},
      {nome:'Sol',tipo:'sun',n:['m','k'],stock:4,at:[0,0],self:1}], 'vento',['e']),
-  makeMap('telhado','Telhado ao luar','Estreito e veloz: o cesto rival fica sempre perto.',
-    {H:[0,4.5],a:[0,3.2],b:[-1.7,2.7],c:[1.7,2.7],d:[-2.7,1],e:[2.7,1],f:[0,1.5]},
+  makeMap('telhado','Telhado ao luar','Estreito, com duas passagens: a chaminé e o Beiral.',
+    {H:[0,4.5],a:[0,3.2],b:[-1.7,2.7],c:[1.7,2.7],d:[-2.72,1.82],e:[2.7,1.2],f:[0,1.5],i:[-2.72,.12]},
     {m:[0,0]},
-    'H-a H-b H-c a-f b-f c-f b-d c-e f-m d-e_',
+    'H-a H-b H-c a-f b-f c-f b-d c-e f-m d-i i-e_',
     [{nome:'Telhas',tipo:'roof',n:['a','b','f'],stock:3,at:[-.9,2.35]},
      {nome:'Claraboia',tipo:'glass',n:['c','e','f'],stock:2,at:[1.65,1.7]},
-     {nome:'Beiral',tipo:'edge',n:['d','e_'],stock:2,at:[-2.7,0]}], 'luar',['m']),
+     {nome:'Beiral',tipo:'edge',n:['d','i','e_'],stock:2,at:[-2.72,.97]}], 'luar',['m']),
   makeMap('quarto','Quarto dos miúdos','Uma cama enorme ao meio: quem a tem, manda.',
     {H:[0,4.5],a:[-1.9,3.5],b:[1,3.4],c:[-2.7,1.9],d:[-.4,2.1],e:[2.57,2.1],f:[1.2,.8],g:[-1.5,.5],h:[2.62,3.42]},
     {},
@@ -639,7 +639,7 @@ const CASA={
   sala:{sol:[-7,10,-5],tinta:[1.42,1.3,1.16],sombra:[.5,.44,.46],contra:[.5,.7,1.1],fundo:'#2a1a12',brilho:.22,foco:2.2,meio:0,alt:[[-1.55,1.55,.9,3.6,.06],[-1.55,1.55,-3.6,-.9,.06],[-3.3,-2.1,-2.2,2.2,.3],[2.1,3.3,-2.2,2.2,.32]],pelo:[['perto',-1.55,1.55,.9,3.6,.01,.05,46],['perto',-1.55,1.55,-3.6,-.9,.01,.05,46]]},
   cozinha:{gemeo:true,sol:[-4.5,10,4],tinta:[1.3,1.12,.98],sombra:[.46,.4,.5],contra:[.45,.75,1.3],fundo:'#14131f',brilho:.3,foco:1.6,meio:1.1,alt:[[-1.95,1.95,-1.6,1.6,.42],[-3.4,-2.1,-.4,2.7,.38],[2.1,3.4,-2.7,.4,.38],[-2.1,2.1,1.8,4.2,.06],[-2.1,2.1,-4.2,-1.8,.06]],teto:(x,y)=>x>-5.5&&x<-4.6&&y>2.95,pelo:[]},
   varanda:{gemeo:true,sol:[-7,9,4.5],tinta:[1.42,1.36,1.24],sombra:[.42,.42,.56],contra:[.9,.8,.6],fundo:'#5d8a34',brilho:.05,foco:3,meio:0,alt:[[-3.2,.6,.7,2.4,.3],[-.6,3.2,-2.4,-.7,.3],[-2.3,2.3,2.6,3.8,.3],[-2.3,2.3,-3.8,-2.6,.3],[-1.8,1.8,-.6,.6,.06]],pelo:[['cima',-3.1,.5,.8,2.3,.2,.1,34],['cima',-.5,3.1,-2.3,-.8,.2,.1,34],['perto',-1.8,1.8,-.6,.6,.01,.05,46],['cima',-2.24,2.24,2.68,3.72,.278,.02,60],['cima',-2.24,2.24,-3.72,-2.68,.278,.02,60]]},
-  telhado:{sol:[-9,8.5,-6],tinta:[.72,.86,1.3],sombra:[.3,.34,.6],contra:[1.3,.8,.4],fundo:'#1c2f78',lua:[.55,.72,1.25],barro:[-2.16,.48,1.04,3.68],brilho:.35,foco:2.2,meio:0,alt:[[-2.2,.52,1,3.72,.06],[-.52,2.2,-3.72,-1,.06],[1.02,3.3,.46,3.3,.17],[-3.3,-1.02,-3.3,-.46,.17],[-3.3,-2.2,-.42,1.58,.17],[2.2,3.3,-1.58,.42,.17],[-.56,.56,-.56,.56,.4]],pelo:[]},
+  telhado:{sol:[-9,8.5,-6],tinta:[.72,.86,1.3],sombra:[.3,.34,.6],contra:[1.3,.8,.4],fundo:'#1c2f78',lua:[.55,.72,1.25],barro:[-2.16,.48,1.04,3.68],brilho:.35,foco:2.2,meio:0,alt:[[-2.2,.52,1,3.72,.06],[-.52,2.2,-3.72,-1,.06],[1.02,3.3,.46,3.3,.17],[-3.3,-1.02,-3.3,-.46,.17],[-3.3,-2.2,-.42,2.4,.17],[2.2,3.3,-2.4,.42,.17],[-.56,.56,-.56,.56,.4]],pelo:[]},
   quarto:{sol:[-7,9,6],tinta:[1.36,1.28,1.2],sombra:[.52,.48,.6],contra:[.7,.7,1.1],fundo:'#2a2440',brilho:.2,foco:2.4,meio:0,alt:[[-2,2,-2.7,2.7,.27],[.52,3.1,2.92,3.92,.2],[2.04,3.1,1.7,3,.2],[-3.25,-1.4,3.02,4.02,.24],[-3.25,-2.2,1.4,3.1,.24],[-3.1,-.52,-3.92,-2.92,.2],[-3.1,-2.04,-3,-1.7,.2],[1.4,3.25,-4.02,-3.02,.24],[2.2,3.25,-3.1,-1.4,.24]],pelo:[]}
 };
 /* o ar de cada casa: s = feixes do sol ou da lua [cor, força, frequência]; claras = claraboias (retângulo, altura de saída, abertura, queda, força); luzes = halos [x,y,z,força,cor] */
@@ -647,7 +647,7 @@ const AMB={
   sala:{s:['#ffc88a',.022,.62],luzes:[[-5.5,2.2,-5.3,0.04,'#ffb060']]},
   cozinha:{s:['#8fb4ff',.012,.7]},
   varanda:{s:['#ffe0a0',.018,.55]},
-  telhado:{s:['#7fa0ff',.012,.5],cor:'#ffab52',claras:[[2.16,1.88,1.06,1.34,.14,.2,1.15,.27],[-2.16,-1.88,1.06,1.34,.14,.2,1.15,.27]],luzes:[[-5.0,.62,.1,0.052,'#ffb45a'],[-2.45,.1,2.6,0.02,'#ffc268'],[2.45,.1,-2.6,0.02,'#ffc268'],[-1.6,.1,3.9,0.02,'#ffc268'],[4.2,.32,5.4,0.064,'#ffae58']]},
+  telhado:{s:['#7fa0ff',.012,.5],cor:'#ffab52',claras:[[2.16,1.88,1.06,1.34,.14,.2,1.15,.27],[-2.16,-1.88,1.06,1.34,.14,.2,1.15,.27]],luzes:[[-5.0,.62,.1,0.052,'#ffb45a'],[-2.46,.1,3.1,0.02,'#ffc268'],[2.46,.1,-3.1,0.02,'#ffc268'],[-1.6,.1,3.9,0.02,'#ffc268'],[4.2,.32,5.4,0.064,'#ffae58']]},
   quarto:{s:['#ffe6c0',.02,.6],luzes:[[-6.5,1.7,-1.6,0.036,'#ffdf8a'],[-5.2,1.3,2.6,0.024,'#ffcc70']]}
 };
 /* o que recorta a luz da claraboia: a grelha e os dois gatos da sala de baixo */
