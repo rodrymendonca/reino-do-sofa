@@ -907,7 +907,11 @@ const verts=(b,d,j,passo)=>{const t=new Uint8Array(d.n*passo);MALHA.vert(t,d.n,p
 const mapaTx=(b,d)=>new T.BufferAttribute(new Uint16Array(verts(b,d,1,4).buffer),2,true);
 const triang=(b,d)=>{const t=new Uint16Array(d.k);MALHA.ind(t,d.k,2,new Uint8Array(b,d.m[2],d.m[3]-d.m[2]));return t;};
 const posic=(b,d)=>{const q=new Uint16Array(verts(b,d,0,8).buffer),p=new Float32Array(d.n*3);for(let i=0;i<d.n;i++)for(let k=0;k<3;k++)p[i*3+k]=d.lo[k]+q[i*4+k]/65535*(d.hi[k]-d.lo[k]);return new T.BufferAttribute(p,3);};
-async function imagem(n,larg,mip=true){ const r=await fetch(DADOS+n); if(!r.ok) throw Error('Falta a imagem '+n); let i=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}); if(larg&&i.width>larg) i=await createImageBitmap(i,{resizeWidth:larg,resizeHeight:Math.round(i.height*larg/i.width),resizeQuality:'high'});
+/* as texturas grandes têm versão .avif (mais leve e mais fiel) e _m.avif, já no tamanho do telemóvel (ferramentas/texturas.py). Browser antigo ou ficheiro em falta: usa a .webp */
+let avif=true; const SO_WEBP=['g_peixe','g_trovao','varanda_perto'];
+const bitmap=async n=>{ const r=await fetch(DADOS+n); if(!r.ok) throw Error('Falta a imagem '+n); return createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}); };
+async function textura(n,larg){ const m=n.match(/^(g_.*|.*_(?:tx|perto|longe|cima))\.webp$/)?.[1]; if(avif&&m&&(larg||!SO_WEBP.includes(m))) try{ return await bitmap(m+(larg?'_m':'')+'.avif'); }catch(e){ if(e?.name==='InvalidStateError'||e?.name==='EncodingError')avif=false; } return bitmap(n); }
+async function imagem(n,larg,mip=true){ let i=await textura(n,larg); if(larg&&i.width>larg) i=await createImageBitmap(i,{resizeWidth:larg,resizeHeight:Math.round(i.height*larg/i.width),resizeQuality:'high'});
   const t=new T.Texture(i); t.flipY=false; t.generateMipmaps=mip; t.minFilter=mip?T.LinearMipmapLinearFilter:T.LinearFilter; t.anisotropy=mip?8:1; t.needsUpdate=true; return t; }
 
 /* ================= REFLEXOS: a cena é desenhada ao espelho do chão ================= */
@@ -1559,4 +1563,4 @@ const boot=d=>{ if(d&&d.S&&d.S.v===4){if(d.cfg.mode==='net')netResume(d);else{st
 hot?.ready?hot.ready(boot):boot(hot?.data);
 if(location.hash==='#debug') window.__g={get S(){return S;},get cfg(){return cfg;},get net(){return net;},renderer,hdr,think,get dpr(){return dpr;},shells,setShells,cam,camTo,refOn,refl,scene,PECA,ESCALA,tinta,sombra,contra,outM,sides,get house(){return house;},aim,draw:()=>renderHDR(scene,camera),act:doAct,set busy(v){busy=v;},get busy(){return busy;}};
 
-</script><script>addEventListener('load',()=>fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='15df8a1dd8'&&sessionStorage.getItem('sofa-v')!==v){sessionStorage.setItem('sofa-v',v);location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{}))</script></body></html>
+</script><script>addEventListener('load',()=>fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='4d9b7e6219'&&sessionStorage.getItem('sofa-v')!==v){sessionStorage.setItem('sofa-v',v);location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{}))</script></body></html>
