@@ -1383,7 +1383,7 @@ async function channel(code){
   catch(e){ if(e?.code!=='not_permitted') throw e; return {presence:p=>room.presence(p),onPeers:(f,x)=>room.onPeers(f,x),leave:()=>room.presence({jogo:null})}; } }
 /* fora do Claude: retransmissão pelo Supabase Realtime. Nada fica gravado; cada lado repete o seu estado de 4 em 4 s, o que também recupera mensagens perdidas.
    A chave é a pública, feita para estar na página. */
-const RT={host:'orujoqxmhikvoqvlzmkq.supabase.co',key:'sb_publishable_-YNo9_ADffDDsFeRCkIEQg_RjMFpmRM'};
+const RT={host:'mvnpfddqsmxdmqylyrmf.supabase.co',key:'sb_publishable_wStFU0muIPSydb2G59wCIg_QkVH1sHE'};
 const wake=()=>fetch(`https://${RT.host}/rest/v1/rpc/acordar`,{method:'POST',headers:{apikey:RT.key,'content-type':'application/json'},body:'{}'}).catch(()=>{});
 if(!inClaude&&location.hostname!=='localhost') wake();
 function relayRoom(code){ return new Promise((ok,no)=>{ const id=rid(10),topic='realtime:sofa4-'+code,P=new Map(),H=new Set(); let ws,ref=0,mine={},up=false,dead=false,tries=0,again=0,beat=0;
@@ -1563,4 +1563,4 @@ const boot=d=>{ if(d&&d.S&&d.S.v===4){if(d.cfg.mode==='net')netResume(d);else{st
 hot?.ready?hot.ready(boot):boot(hot?.data);
 if(location.hash==='#debug') window.__g={get S(){return S;},get cfg(){return cfg;},get net(){return net;},renderer,hdr,think,get dpr(){return dpr;},shells,setShells,cam,camTo,refOn,refl,scene,PECA,ESCALA,tinta,sombra,contra,outM,sides,get house(){return house;},aim,draw:()=>renderHDR(scene,camera),act:doAct,set busy(v){busy=v;},get busy(){return busy;}};
 
-</script><script>addEventListener('load',()=>fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='63dbe8e83b'&&sessionStorage.getItem('sofa-v')!==v){sessionStorage.setItem('sofa-v',v);location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{}))</script></body></html>
+</script><script>addEventListener('load',()=>fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='6d5cb788f1'&&sessionStorage.getItem('sofa-v')!==v){sessionStorage.setItem('sofa-v',v);location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{}))</script></body></html>

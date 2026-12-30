@@ -11,5 +11,5 @@ jobs:
       - name: Consulta curta à base de dados (chave pública)
         run: |
           for i in 1 2 3; do
-            curl -fsS --retry 3 -X POST -H 'apikey: sb_publishable_-YNo9_ADffDDsFeRCkIEQg_RjMFpmRM' -H 'content-type: application/json' -d '{}' https://orujoqxmhikvoqvlzmkq.supabase.co/rest/v1/rpc/acordar
+            curl -fsS --retry 3 -X POST -H 'apikey: sb_publishable_wStFU0muIPSydb2G59wCIg_QkVH1sHE' -H 'content-type: application/json' -d '{}' https://mvnpfddqsmxdmqylyrmf.supabase.co/rest/v1/rpc/acordar
           done
